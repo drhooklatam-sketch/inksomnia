@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inksomnia · Lo que no te deja dormir</title>
+<meta name="claude:search" content="Página de aterrizaje cinematográfica para un estudio de tatuajes en Calgary. Cielo estrellado, constelaciones que se convierten en tatuajes de neón al hacer scroll, cartas tipo tarot que se voltean para revelar el estilo de cada tatuador y un pequeño ritual de preguntas que termina en apartar cita. Estética nocturna y misteriosa, inspirada en el cine épico.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#030304;--ink:#e9e5df;--dim:#8d8a86;--red:#f3e7d3;--c:#3cf0ff;--bar:7vh}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.t{text-transform:uppercase;letter-spacing:.42em;font-weight:300}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.bar{position:fixed;left:0;right:0;height:var(--bar);background:#000;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);font-size:10px;color:var(--dim);transition:height 1.6s cubic-bezier(.7,0,.2,1)}
+.bar.top{top:0}.bar.bot{bottom:0}
+body.open .bar{height:calc(var(--bar)*.55)}
+#snd{font-size:10px;color:var(--dim);display:flex;gap:10px;align-items:center;min-height:44px}
+#snd i{display:inline-flex;gap:2px;align-items:end;height:10px}
+#snd i b{width:2px;background:currentColor;height:3px;transition:height .3s}
+#snd.on{color:var(--ink)}#snd.on i b{animation:eq .9s ease-in-out infinite alternate}
+#snd.on i b:nth-child(2){animation-delay:.2s}#snd.on i b:nth-child(3){animation-delay:.4s}
+@keyframes eq{to{height:10px}}
+#chap{transition:opacity .8s}
+</style>
+<canvas id="sky"></canvas>
+<div id="grain"></div>
+<div class="bar top"><span class="t">Inksomnia</span><button id="snd" class="t" aria-pressed="false"><i><b></b><b></b><b></b></i>Sonido</button></div>
+<div class="bar bot"><span class="t" id="chap">Prólogo · 3:07 a.m.</span><a class="t" href="#ritual">Apartar</a></div>
+
+<style>
+main{position:relative;z-index:10}
+.scene{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+#hero{height:480vh}
+.horizon{position:absolute;left:-10%;right:-10%;top:62%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,220,200,.55),transparent);box-shadow:0 0 40px 6px rgba(236,214,178,.14)}
+.orb{position:absolute;left:50%;top:62%;width:min(150vw,150vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,var(--y,10%));background:radial-gradient(circle at 50% 50%,#000 58%,rgba(236,214,178,.10) 66%,transparent 70%);box-shadow:inset 0 2px 0 rgba(255,240,220,.3)}
+.dunes{position:absolute;left:0;right:0;top:calc(62% - 9vh);width:100%;height:46vh}
+.clock{position:absolute;top:calc(var(--bar) + 9vh);font-size:12px;color:var(--dim)}
+#eye{position:absolute;top:44%;left:50%;width:min(80vw,460px);transform:translate(-50%,-50%) scale(var(--es,1));opacity:var(--eo,0)}
+#void{position:absolute;inset:0;background:#000}
+#face{position:absolute;left:50%;top:44%;width:min(92vw,560px);transform:translate(-50%,-50%) scale(var(--g,1));opacity:var(--fo,1)}
+#face .hd{fill:none;stroke:#e9e5df;stroke-opacity:.09;stroke-width:1;vector-effect:non-scaling-stroke}
+#face .br{opacity:.45}
+#face .iris{fill:url(#ir)}
+#face path{fill:none;stroke:#e9e5df;stroke-width:1.2;vector-effect:non-scaling-stroke}
+#face{filter:drop-shadow(0 0 5px rgba(236,214,178,.3))}
+#eye path{fill:none;stroke:var(--ink);stroke-width:1.4}
+.lines{position:absolute;bottom:calc(var(--bar) + 12vh);left:0;right:0;text-align:center;font-size:13px}
+.lines p{position:absolute;left:0;right:0;margin:0;opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s}
+.lines p.on{opacity:1;transform:none}
+.cue{position:absolute;bottom:calc(var(--bar) + 4vh);font-size:9px;color:var(--dim);animation:cue 2.6s ease-in-out infinite}
+@keyframes cue{50%{opacity:.25}}
+</style>
+<main>
+<section class="scene" id="hero" data-chap="Prólogo · 3:07 a.m.">
+ <div class="stage">
+  <div class="orb" id="orb"></div>
+  <div class="horizon"></div>
+  <svg class="dunes" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M0 120 C180 60 320 140 520 90 S860 30 1200 110 L1200 400 L0 400Z" fill="#070605"/>
+   <path d="M0 120 C180 60 320 140 520 90 S860 30 1200 110" fill="none" stroke="rgba(236,214,178,.35)" stroke-width="1"/>
+   <path d="M0 210 C220 150 420 250 700 180 S1000 150 1200 200 L1200 400 L0 400Z" fill="#040303"/>
+   <path d="M0 210 C220 150 420 250 700 180 S1000 150 1200 200" fill="none" stroke="rgba(236,214,178,.18)" stroke-width="1"/>
+  </svg>
+  <div class="clock t">3:07 a.m.</div>
+  <div id="void"></div>
+  <svg id="face" viewBox="-200 -200 400 400" aria-hidden="true">
+   <path class="br" d="M-98,-48 Q-62,-62 -28,-50"/><path class="br" d="M98,-48 Q62,-62 28,-50"/>
+   <defs><clipPath id="cL"><path id="kL"/></clipPath><clipPath id="cR"><path id="kR"/></clipPath></defs>
+   <g clip-path="url(#cL)"><circle class="iris" cx="-62" cy="-8" r="12"/><circle cx="-62" cy="-8" r="4.5" fill="#050506"/></g>
+   <g clip-path="url(#cR)"><circle class="iris" cx="62" cy="-8" r="12"/><circle cx="62" cy="-8" r="4.5" fill="#050506"/></g>
+   <path id="eL"/><path id="eR"/><g id="lsh"></g>
+   <path d="M-4,8 C-2,38 -14,50 -3,57 C5,60 11,57 14,52"/>
+   <path id="mth" d="M-22,100 Q0,107 22,100"/>
+  </svg>
+  <svg id="eye" viewBox="-230 -200 460 400" aria-hidden="true">
+   <defs><radialGradient id="ir"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#efe6d6"/><stop offset="1" stop-color="#8f8576"/></radialGradient>
+   <filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter>
+   <clipPath id="lid"><path id="lidp" d=""/></clipPath></defs>
+   <g clip-path="url(#lid)"><circle r="58" fill="#fff6e6" filter="url(#gl)" opacity=".55"/><circle r="50" fill="url(#ir)"/><circle r="20" fill="#050506"/><circle r="50" fill="none" stroke="#050506" stroke-opacity=".25" stroke-dasharray="1 5" stroke-width="10"/><circle cx="-16" cy="-17" r="5" fill="#fff" opacity=".9"/></g>
+   <g id="tri" fill="none" stroke="#e9e5df" stroke-width="1"><path id="trip" d="M0,-160 L185,160 L-185,160 Z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g id="rays" opacity="0"></g></g><path id="top" d=""/><path id="bot" d=""/><g id="lash"></g>
+  </svg>
+  <div class="lines t" id="hl"><p>Duermes.</p><p>O eso crees.</p><p>Otra vez esa imagen.</p></div>
+  <div class="cue t">Desliza</div>
+ </div>
+</section>
+
+<style>
+.vision{height:320vh}
+.frame{position:relative;height:100%;aspect-ratio:9/16;max-width:100vw}
+.frame svg,.tat{position:absolute;inset:0;width:100%;height:100%}
+.frame polyline{fill:none;stroke:rgba(235,235,255,.55);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.frame circle{fill:#fff}
+.tat{background:color-mix(in srgb,var(--c) 55%,#fff);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;opacity:0}
+.glow{position:absolute;inset:0;filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 18px var(--c)) drop-shadow(0 0 46px var(--c))}
+.aura{position:absolute;inset:-6% -14%;background:radial-gradient(ellipse 50% 50% at 50% 50%,var(--c) 58%,transparent 100%);filter:blur(40px);opacity:0}
+.halo{position:absolute;inset:0;mix-blend-mode:screen;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;filter:blur(14px) saturate(1.6) brightness(1.4);opacity:0}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:brightness(.75) contrast(1.18) saturate(.9)}
+.cap{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 8vh);text-align:center;font-size:12px;opacity:0;padding:5vh 16px;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(0,0,0,.85),transparent);text-shadow:0 0 12px #000}
+.chapter{position:absolute;top:calc(var(--bar) + 6vh);left:0;right:0;text-align:center;font-size:10px;color:var(--dim);opacity:0}
+</style>
+<div id="visions"></div>
+
+<style>
+#truth{height:240vh}
+#truth h2{font-weight:200;font-size:clamp(22px,4.4vw,44px);line-height:1.5;text-align:center;margin:0;padding:0 6vw;letter-spacing:.32em;text-transform:uppercase}
+#truth h2 span{opacity:.06;transition:opacity .9s,text-shadow .9s}
+#truth h2 span.on{opacity:1}
+#truth h2 span.hot.on{color:#fff;text-shadow:0 0 18px var(--red),0 0 44px var(--red)}
+</style>
+<section class="scene" id="truth" data-chap="II · La verdad">
+ <div class="stage"><h2 id="tw"></h2></div>
+</section>
+
+<style>
+#cartas{min-height:100vh;padding:calc(var(--bar) + 12vh) clamp(16px,4vw,48px) 14vh;text-align:center}
+.k{font-size:10px;color:var(--dim);margin:0 0 3vh}
+#cartas h3,#ritual h3{font-weight:200;font-size:clamp(20px,3.2vw,30px);margin:0 0 1.5vh;letter-spacing:.38em;text-transform:uppercase}
+.sub{color:var(--dim);font-size:15px;max-width:44ch;margin:0 auto 7vh}
+.deck{display:flex;gap:clamp(12px,3vw,44px);justify-content:center;perspective:1600px}
+.card{width:min(28vw,250px);aspect-ratio:3/5;position:relative;transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.6,0,.2,1);animation:float 6s ease-in-out infinite;cursor:pointer}
+.card:nth-child(2){animation-delay:-2s}.card:nth-child(3){animation-delay:-4s}
+@keyframes float{50%{translate:0 -12px}}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(233,229,223,.35);display:grid;place-items:center;background:#060608}
+.face::before{content:"";position:absolute;inset:7px;border:1px solid rgba(233,229,223,.12)}
+.back svg{width:62%;opacity:.85}
+.back{box-shadow:0 0 50px rgba(236,214,178,.06)}
+.card:hover .back{box-shadow:0 0 60px rgba(236,214,178,.2)}
+.front{transform:rotateY(180deg);overflow:hidden;border-color:rgba(243,231,211,.6);box-shadow:0 0 40px rgba(236,214,178,.18)}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.front::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.9))}
+.front .nm{z-index:2}
+.front img{opacity:0;transition:opacity 1.6s ease 2.3s}
+.card.flip .front img{opacity:1}
+.lw{position:absolute;inset:6% 6% 20%;z-index:1;filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 14px var(--c));transition:opacity 1.2s ease 2.6s}
+.ln{position:absolute;inset:0;background:color-mix(in srgb,var(--c) 55%,#fff);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;clip-path:inset(0 0 100% 0);transition:clip-path 1.8s cubic-bezier(.5,0,.3,1) .6s}
+.card.flip .ln{clip-path:inset(0 0 0 0)}
+.card.flip .lw{opacity:0}
+.card.flip .front{box-shadow:0 0 50px color-mix(in srgb,var(--c) 55%,transparent),0 0 120px color-mix(in srgb,var(--c) 25%,transparent);transition:box-shadow 1.4s ease 2.4s}
+.card .front::after{opacity:0;transition:opacity 1.4s ease 2.4s}.card.flip .front::after{opacity:1}
+.front .nm{position:absolute;bottom:7%;left:0;right:0;font-size:clamp(9px,1.2vw,11px);line-height:2}
+.front .nm b{display:block;font-weight:300;font-size:clamp(12px,1.7vw,16px);color:#fff}
+#reading{min-height:4.5em;margin:6vh auto 0;max-width:52ch;color:var(--dim);font-size:15px;transition:opacity .8s}
+@media(max-width:600px){.card{width:29vw}.front .nm{font-size:8px;letter-spacing:.25em}}
+</style>
+<section id="cartas" data-chap="III · La lectura">
+ <p class="k t">III · La lectura</p>
+ <h3>Escoge una carta</h3>
+ <p class="sub">No pienses mucho. La que te llame es la que ya traías en la cabeza.</p>
+ <div class="deck" id="deck"></div>
+ <p id="reading">&nbsp;</p>
+</section>
+
+<style>
+#ritual{min-height:100vh;padding:14vh clamp(16px,4vw,48px) 16vh;text-align:center;position:relative}
+.q{max-width:640px;margin:0 auto;display:none}
+.q.on{display:block;animation:in 1.1s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.q h4{font-weight:200;font-size:clamp(20px,3vw,28px);line-height:1.4;margin:0 0 5vh}
+.opts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.opts button{min-height:48px;padding:12px 22px;border:1px solid rgba(233,229,223,.25);font-size:12px;letter-spacing:.24em;text-transform:uppercase;transition:border-color .4s,box-shadow .4s,color .4s}
+.opts button:hover,.opts button:focus-visible{border-color:var(--red);box-shadow:0 0 24px rgba(236,214,178,.3);color:#fff}
+.steps{display:flex;gap:10px;justify-content:center;margin:0 0 6vh}
+.steps i{width:28px;height:1px;background:rgba(233,229,223,.2);transition:background .6s}
+.steps i.on{background:var(--red);box-shadow:0 0 10px var(--red)}
+#out{max-width:620px;margin:0 auto;display:none}
+#out.on{display:block;animation:in 1.4s both}
+#out blockquote{margin:0 0 6vh;font-size:clamp(17px,2.2vw,21px);font-weight:200;line-height:1.8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cta a,.cta button{min-height:52px;display:inline-flex;align-items:center;padding:14px 26px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(233,229,223,.3)}
+.cta .main{border-color:var(--red);background:rgba(243,231,211,.08);box-shadow:0 0 34px rgba(236,214,178,.3);color:#fff}
+.note{font-size:13px;color:var(--dim);margin-top:3vh}
+.again{margin-top:4vh;font-size:10px;color:var(--dim);min-height:44px}
+</style>
+<section id="ritual" data-chap="IV · El ritual">
+ <p class="k t">IV · El ritual</p>
+ <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+ <div id="qs"></div>
+ <div id="out">
+  <blockquote id="txt"></blockquote>
+  <div class="cta">
+   <a class="main" href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">Apartar mi cita</a>
+   <button id="copy">Copiar mi lectura</button>
+   <a href="https://ig.me/m/inksomnia_tattoo_yyc" target="_blank" rel="noopener">Mandarla por Instagram</a>
+  </div>
+  <p class="note" id="cnote">Copia tu lectura y pégala en el mensaje. Si tienes una foto de referencia, mándala también.</p>
+  <button class="again t" id="again">Volver a empezar</button>
+ </div>
+</section>
+
+<style>
+footer{position:relative;z-index:10;padding:14vh clamp(16px,4vw,48px) calc(var(--bar) + 10vh);text-align:center}
+footer .wm{font-weight:200;font-size:clamp(28px,6vw,64px);letter-spacing:.55em;margin:0 0 2vh;padding-left:.55em}
+footer .ln{width:180px;height:1px;margin:0 auto 3vh;background:var(--red);box-shadow:0 0 14px var(--red),0 0 40px var(--red)}
+footer p{margin:.4em 0;color:var(--dim);font-size:14px}
+footer a{text-decoration:none;border-bottom:1px solid rgba(233,229,223,.25)}
+</style>
+</main>
+<footer data-chap="Epílogo">
+ <p class="wm">INKSOMNIA</p><div class="ln"></div>
+ <p class="t" style="font-size:10px;margin-bottom:4vh">Tattoo · Calgary</p>
+ <p><a href="https://maps.google.com/?q=Inksomnia+Tattoo+1010+Macleod+Trl+SE+Calgary" target="_blank" rel="noopener">1010 Macleod Trl SE, Calgary, AB</a></p>
+ <p><a href="https://www.instagram.com/inksomnia_tattoo_yyc/" target="_blank" rel="noopener">@inksomnia_tattoo_yyc</a></p>
+ <p style="margin-top:5vh;font-size:15px;color:var(--ink)">¿Qué no te deja dormir?</p>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
+ seg=(p,a,b)=>cl((p-a)/(b-a)),ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+
+/* ---------- data ---------- */
+const PTS={"v1":[[0.441,0.177],[0.426,0.223],[0.278,0.335],[0.47,0.548],[0.426,0.64],[0.33,0.656],[0.33,0.756],[0.426,0.748],[0.581,0.777],[0.648,0.744],[0.67,0.748],[0.67,0.781],[0.767,0.631],[0.752,0.502],[0.796,0.423]],"v2":[[0.5,0.298],[0.433,0.323],[0.5,0.348],[0.426,0.394],[0.456,0.465],[0.322,0.494],[0.463,0.602],[0.552,0.627],[0.693,0.594],[0.678,0.548],[0.619,0.502]],"v3":[[0.463,0.198],[0.248,0.327],[0.211,0.369],[0.456,0.41],[0.559,0.423],[0.596,0.469],[0.411,0.54],[0.419,0.569],[0.241,0.631],[0.3,0.685],[0.493,0.752],[0.419,0.806],[0.633,0.777],[0.633,0.773],[0.67,0.719]],"v4":[[0.648,0.319],[0.656,0.348],[0.73,0.335],[0.737,0.331],[0.7,0.515],[0.581,0.552],[0.544,0.606],[0.493,0.64],[0.611,0.669],[0.715,0.627],[0.456,0.71],[0.5,0.777],[0.485,0.781],[0.278,0.748],[0.485,0.456]]};
+const VIS=[
+ {id:'v1',c:'#3cf0ff',cap:'No es un sueño.'},
+ {id:'v2',c:'#ff3df2',cap:'Es algo que se te quedó grabado.'},
+ {id:'v3',c:'#5bff8a',cap:'Símbolos que no te dejan dormir.'},
+ {id:'v4',c:'#9b6bff',cap:'Arquetipos que piden tinta.'}];
+const CARDS=[
+ {id:'mati',c:'#ffd23c',n:'Mati',s:'Realismo · Japonés',r:'Te jala lo que tiene peso. Sombras, detalle, una imagen que parece que respira. Lo tuyo es una pieza que se note.'},
+ {id:'gaby',c:'#3cf0ff',n:'Gaby',s:'Línea fina · Tinta roja',r:'Te jala lo delicado. Pocas líneas, mucha intención. Lo tuyo dice mucho sin tener que gritar.'},
+ {id:'ali',c:'#ff3df2',n:'Ali',s:'Lettering',r:'Te jalan las palabras. Un nombre, una fecha, una frase que no quieres olvidar. Lo tuyo se lee y se siente.'}];
+const QS=[
+ {k:'primero',q:'¿Es tu primer tatuaje?',o:['Sí, el primero','Ya tengo varios']},
+ {k:'busca',q:'¿Qué vienes a buscar?',o:['Uno nuevo','Retoque o mantenimiento','Cubrir uno que ya tengo']},
+ {k:'tam',q:'¿Qué tamaño imaginas?',o:['Pequeño','Mediano','Grande']},
+ {k:'sig',q:'¿Qué representa para ti?',o:['Un recuerdo','Protección','Un cambio','Alguien que amo','Simplemente me encanta']}];
+
+/* ---------- build visions ---------- */
+$('#visions').innerHTML=VIS.map((v,i)=>{
+ const pts=PTS[v.id].map(([x,y])=>`${x*900},${y*1600}`).join(' ');
+ return `<section class="scene vision" data-chap="I · Las visiones" style="--c:${v.c};--m:url(img/${v.id}.webp)"><div class="stage">
+  <p class="chapter t">I · Las visiones — ${['uno','dos','tres','cuatro'][i]}</p>
+  <div class="frame"><div class="aura"></div><div class="glow"><div class="tat"></div></div><img class="ph" src="img/${v.id}_foto.webp" alt="" loading="lazy"><div class="halo"></div>
+  <svg viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid meet"><polyline points="${pts}"/>${PTS[v.id].map(([x,y])=>`<circle cx="${x*900}" cy="${y*1600}" r="4"/>`).join('')}</svg></div>
+  <p class="cap t">${v.cap}</p></div></section>`}).join('');
+
+/* ---------- truth words ---------- */
+const TW='Hay cosas que necesitan quedarse en tu piel.'.split(' ');
+$('#tw').innerHTML=TW.map(w=>`<span class="${/piel/.test(w)?'hot':''}">${w}</span>`).join(' ');
+
+/* ---------- cards ---------- */
+const sig=`<svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1"><path d="M0-88L76 44L-76 44Z" stroke-opacity=".7"/><path d="M-44 8Q0-18 44 8Q0 34-44 8Z"/><circle cy="8" r="11" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4.5" fill="#060608" stroke="none"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${86*Math.cos(a)}" y1="${86*Math.sin(a)}" x2="${96*Math.cos(a)}" y2="${96*Math.sin(a)}"/>`}).join('')}<circle r="62" stroke-opacity=".35"/></svg>`;
+$('#deck').innerHTML=CARDS.map((c,i)=>`<div class="card" role="button" tabindex="0" aria-label="Carta ${i+1}" data-i="${i}" style="--c:${c.c};--m:url(img/${c.id}.webp)">
+ <div class="face back">${sig}</div>
+ <div class="face front"><img src="img/${c.id}_foto.webp" alt="Tatuaje de ${c.n}" loading="lazy"><div class="lw"><div class="ln"></div></div><div class="nm t"><b>${c.n}</b>${c.s}</div></div></div>`).join('');
+let pick=null;
+const flip=el=>{
+ const i=+el.dataset.i; pick=CARDS[i];
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('flip',c===el));
+ const r=$('#reading'); r.style.opacity=0;
+ setTimeout(()=>{r.textContent=pick.r+' Tu carta es la de '+pick.n+'.';r.style.opacity=1},700);
+ braam();
+ setTimeout(()=>$('#ritual').scrollIntoView({behavior:'smooth'}),7000);
+};
+document.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>flip(c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(c)}})});
+
+/* ---------- quiz ---------- */
+const ans={};
+$('#qs').innerHTML=QS.map((q,i)=>`<div class="q${i?'':' on'}" data-i="${i}"><h4>${q.q}</h4><div class="opts">${q.o.map(o=>`<button data-k="${q.k}">${o}</button>`).join('')}</div></div>`).join('');
+const steps=[...document.querySelectorAll('#steps i')];
+document.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+ ans[b.dataset.k]=b.textContent; const q=b.closest('.q'),i=+q.dataset.i;
+ steps[i].classList.add('on'); q.classList.remove('on'); tone(180+i*40);
+ const n=document.querySelector(`.q[data-i="${i+1}"]`);
+ if(n) n.classList.add('on'); else result();
+}));
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+function result(){
+ const p=ans.primero==='Sí, el primero', b=ans.busca;
+ let t=p?'Tu primer tatuaje. ':'No es el primero, y se nota que ya sabes lo que se siente. ';
+ if(b==='Uno nuevo') t+=`Algo ${low(ans.tam)}, que para ti significa ${({'Un recuerdo':'un recuerdo que no quieres soltar','Protección':'protección','Un cambio':'un cambio que ya empezó','Alguien que amo':'a alguien que amas','Simplemente me encanta':'algo que simplemente te encanta'})[ans.sig]}.`;
+ else if(b==='Retoque o mantenimiento') t+=`Vienes a devolverle la vida a una pieza ${low(ans.tam)} que significa ${low(ans.sig)}.`;
+ else t+=`Vienes a convertir algo que ya no te representa en otra cosa: una pieza ${low(ans.tam)} que hable de ${low(ans.sig)}.`;
+ if(pick) t+=` Tu carta fue la de ${pick.n}, ${pick.s.toLowerCase()}.`;
+ t+=' Lo que falta es ponerlo en tu piel.';
+ $('#txt').textContent=t; $('#out').classList.add('on'); braam();
+}
+$('#copy').addEventListener('click',async()=>{
+ const msg='Hola Inksomnia. Esta fue mi lectura: '+$('#txt').textContent;
+ try{await navigator.clipboard.writeText(msg);$('#cnote').textContent='Listo, ya está copiada. Pégala en el mensaje de Instagram.'}
+ catch(e){$('#cnote').textContent=msg}
+});
+$('#again').addEventListener('click',()=>{
+ Object.keys(ans).forEach(k=>delete ans[k]); steps.forEach(s=>s.classList.remove('on'));
+ $('#out').classList.remove('on'); document.querySelector('.q[data-i="0"]').classList.add('on');
+});
+
+/* ---------- sky: stars + dust ---------- */
+const cv=$('#sky'),cx=cv.getContext('2d');let W,H,stars,dust,dpr;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;
+ stars=Array.from({length:Math.round(innerWidth*innerHeight/3200)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()<.9?.6:1.3)*dpr,b:.25+Math.random()*.6,s:.5+Math.random()*2,ph:Math.random()*6}));
+ dust=Array.from({length:60},()=>({x:Math.random()*W,y:Math.random()*H,r:(.5+Math.random()*1.6)*dpr,vx:(.15+Math.random()*.4)*dpr,vy:(-.05+Math.random()*.1)*dpr,a:.05+Math.random()*.18}))}
+const sky=new ResizeObserver(size);sky.observe(document.documentElement);size();
+let sp=0;
+function drawSky(t){
+ cx.clearRect(0,0,W,H);
+ for(const s of stars){const y=((s.y-sp*dpr*.08)%H+H)%H;cx.globalAlpha=s.b*(.55+.45*Math.sin(t/1000*s.s+s.ph));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,y,s.r,0,7);cx.fill()}
+ for(const d of dust){d.x+=d.vx;d.y+=d.vy;if(d.x>W+10)d.x=-10;cx.globalAlpha=d.a;cx.fillStyle='#ffd9cc';cx.beginPath();cx.arc(d.x,d.y,d.r,0,7);cx.fill()}
+ cx.globalAlpha=1;
+}
+
+/* ---------- eye ---------- */
+$('#rays').innerHTML=Array.from({length:24},(_,i)=>{const a=i*Math.PI/12-Math.PI/2,r1=200,r2=i%2?218:236;return `<line x1="${r1*Math.cos(a)}" y1="${r1*Math.sin(a)+40}" x2="${r2*Math.cos(a)}" y2="${r2*Math.sin(a)+40}"/>`}).join('');
+function face(o){
+ const mk=cx=>{const t=[],b=[];for(let i=0;i<=24;i++){const x=-1+2*i/24,y=1-x*x;b.push(`${cx+x*36},${-8+y*12}`);t.push(`${cx+x*36},${-8-y*(22*o-9*(1-o))}`)}
+  return ['M'+t.join('L')+'M'+b.join('L'),'M'+t.join('L')+'L'+b.reverse().join('L')+'Z']};
+ const L=mk(-62),R=mk(62);$('#eL').setAttribute('d',L[0]);$('#eR').setAttribute('d',R[0]);$('#kL').setAttribute('d',L[1]);$('#kR').setAttribute('d',R[1]);
+ $('#lsh').innerHTML=o<.25?[-62,62].map(c=>[-.6,-.3,0,.3,.6].map(x=>{const y=-8+(1-x*x)*12;return `<path d="M${c+x*36},${y}L${c+x*40},${y+8}" opacity="${1-o*4}"/>`}).join('')).join(''):'';
+}
+function eye(o,pyr=0){
+ const top=[],bot=[];for(let i=0;i<=40;i++){const x=-1+2*i/40,y=1-x*x;bot.push(`${x*140},${y*44}`);top.push(`${x*140},${-y*(74*o-30*(1-o))}`)}
+ $('#top').setAttribute('d','M'+top.join('L'));$('#bot').setAttribute('d','M'+bot.join('L'));
+ $('#lidp').setAttribute('d','M'+top.join('L')+'L'+bot.reverse().join('L')+'Z');
+ $('#trip').style.strokeDashoffset=1-pyr;$('#tri').style.opacity=pyr;$('#rays').style.opacity=pyr*.5;
+ $('#lash').innerHTML=o<.25?[-.7,-.45,-.2,0,.2,.45,.7].map(x=>{const y=(1-x*x)*44;return `<path d="M${x*140},${y}L${x*155},${y+18}" stroke="#e9e5df" stroke-width="1.2" opacity="${1-o*4}"/>`}).join(''):'';
+}
+
+/* ---------- scroll engine ---------- */
+const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const hero=$('#hero'),hl=[...document.querySelectorAll('#hl p')],vs=[...document.querySelectorAll('.vision')],
+ tw=[...document.querySelectorAll('#tw span')],chap=$('#chap'),secs=[...document.querySelectorAll('[data-chap]')];
+const vsd=vs.map(v=>{const pl=v.querySelector('polyline');return{v,pl,len:0,dots:[...v.querySelectorAll('circle')],tat:v.querySelector('.tat'),fr:v.querySelector('.frame'),aura:v.querySelector('.aura'),halo:v.querySelector('.halo'),ph:v.querySelector('.ph'),cap:v.querySelector('.cap'),ch:v.querySelector('.chapter')}});
+let lastChap='';
+function frame(t){
+ sp=scrollY;
+ const hp=prog(hero);
+ const breathe=.04*Math.sin(t/900);
+ const o=hp<.24?Math.max(0,breathe*.6):hp<.27?.55*ease(seg(hp,.24,.27)):hp<.29?.55*(1-seg(hp,.27,.29)):ease(seg(hp,.29,.33));
+ face(o);
+ const z=ease(seg(hp,.33,.5)),fw=400*Math.exp(Math.log(80/400)*z),cxv=62*z,cyv=-8*z+10*(1-z);
+ $('#face').setAttribute('viewBox',[cxv-fw/2,cyv-fw/2,fw,fw].join(' '));
+ $('#face').style.marginTop=(hp<.24?Math.sin(t/1400)*3:0)+'px';
+ const fwpx=$('#face').clientWidth||400,u=fwpx/80,hg=ease(seg(hp,.5,.68)),G=1+hg*(Math.max(innerWidth,innerHeight)*1.6/(36*u)-1);
+ $('#face').style.setProperty('--g',G);$('#face').style.setProperty('--fo',1-seg(hp,.58,.68));
+ document.querySelectorAll('#face .iris').forEach(e=>e.style.opacity=1-seg(hp,.49,.54));
+ const v=$('#void').style;
+ if(hg>0){const rx=34*u*G,ry=15*u*G,m=`radial-gradient(ellipse ${rx}px ${ry}px at 50% calc(44% - ${2*u*G}px),transparent 96%,#000 100%)`;v.webkitMaskImage=m;v.maskImage=m;v.opacity=1-seg(hp,.66,.7)}
+ else{v.webkitMaskImage=v.maskImage='none';v.opacity=1}
+ const bump=(c,w)=>Math.max(0,1-Math.abs(hp-c)/w);
+ let pyr=Math.max(bump(.73,.02),bump(.78,.016));pyr=pyr>0?Math.min(1,pyr*1.6)*(.75+.25*Math.sin(t/30)):0;
+ const settle=ease(seg(hp,.82,.86));pyr=Math.max(pyr,settle);
+ const zm=seg(hp,.88,1),zz=Math.exp(Math.log(70)*ease(zm));
+ eye(1,pyr);const es2=$('#eye').style;es2.setProperty('--eo',pyr*(1-seg(hp,.985,1)));es2.setProperty('--es',zz);
+ $('#eye').querySelector('#tri').style.opacity=pyr*(1-seg(hp,.9,.95));
+ ['.dunes','.horizon','#orb'].forEach(q=>$(q).style.opacity=1-seg(hp,.86,.93));
+ $('#orb').style.setProperty('--y',(16-ease(seg(hp,.5,.95))*18)+'%');
+ hl.forEach((p,i)=>p.classList.toggle('on',[hp>.03&&hp<.12,hp>.13&&hp<.23,hp>.7&&hp<.87][i]));
+ document.body.classList.toggle('open',hp>.5);
+ $('.cue').style.opacity=1-seg(hp,.02,.08);
+ for(const d of vsd){
+  const p=prog(d.v);
+  if(!d.len){d.len=d.pl.getTotalLength();d.pl.style.strokeDasharray=d.len}
+  const n=d.dots.length,sd=seg(p,.0,.18),ln=seg(p,.1,.3),tp=ease(seg(p,.3,.46)),out=1-seg(p,.94,1);
+  d.dots.forEach((c,i)=>c.style.opacity=cl(sd*n-i)*(1-.6*tp)*out);
+  d.pl.style.strokeDashoffset=d.len*(1-ln);d.pl.style.opacity=(1-.75*tp)*out;
+  const dr=seg(p,.3,.46),phv=ease(seg(p,.48,.6));
+  d.tat.style.opacity=(dr>0?1:0)*out*(1-phv)*(.88+.12*Math.sin(t/60)*Math.sin(t/23));
+  d.tat.style.clipPath=`inset(0 0 ${100-dr*100}% 0)`;
+  d.halo.style.opacity=0;d.aura.style.opacity=phv*out*(.26+.06*Math.sin(t/700));d.fr.style.transform=`scale(${1-.2*phv})`;d.ph.style.opacity=phv*out;
+  d.ph.style.transform=d.tat.style.transform;
+  d.tat.style.transform=`scale(${1+.04*p})`;
+  d.cap.style.opacity=seg(p,.62,.7)*(1-seg(p,.88,.94));
+  d.ch.style.opacity=seg(p,.0,.08)*(1-seg(p,.3,.4));
+ }
+ const tp=prog($('#truth'));tw.forEach((w,i)=>w.classList.toggle('on',tp>(i+.5)/(tw.length+2)));
+ let c=secs[0].dataset.chap;for(const s of secs){if(s.getBoundingClientRect().top<innerHeight*.5)c=s.dataset.chap}
+ if(c!==lastChap){lastChap=c;chap.style.opacity=0;setTimeout(()=>{chap.textContent=c;chap.style.opacity=1},400)}
+ if(au)au.f.frequency.value=140+hp*120+tp*200;
+ drawSky(t);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- sound (drone + braam) ---------- */
+let ac=null,au=null;
+$('#snd').addEventListener('click',async()=>{
+ try{
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+   const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+   const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=160;f.Q.value=6;f.connect(g);
+   [[55,'sawtooth',.18],[55.35,'sawtooth',.18],[27.5,'sine',.5],[82.4,'triangle',.05]].forEach(([fr,ty,v])=>{const o=ac.createOscillator(),og=ac.createGain();o.type=ty;o.frequency.value=fr;og.gain.value=v;o.connect(og).connect(f);o.start()});
+   const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.07;lg.gain.value=60;l.connect(lg).connect(f.frequency);l.start();
+   au={g,f};}
+  const on=!$('#snd').classList.contains('on');
+  if(on) await ac.resume();
+  au.g.gain.setTargetAtTime(on?.22:0,ac.currentTime,1.2);
+  $('#snd').classList.toggle('on',on);$('#snd').setAttribute('aria-pressed',on);
+ }catch(e){}
+});
+function braam(){
+ if(!ac||!$('#snd').classList.contains('on'))return;
+ const t=ac.currentTime,g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';
+ f.frequency.setValueAtTime(90,t);f.frequency.exponentialRampToValueAtTime(900,t+1.6);f.frequency.exponentialRampToValueAtTime(120,t+4.5);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.9);g.gain.exponentialRampToValueAtTime(.001,t+5);
+ f.connect(g).connect(ac.destination);
+ [36.7,36.9,73.4,110].forEach(fr=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=fr;o.connect(f);o.start(t);o.stop(t+5.2)});
+}
+function tone(fr){
+ if(!ac||!$('#snd').classList.contains('on'))return;
+ const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr*2;
+ g.gain.setValueAtTime(.0,t);g.gain.linearRampToValueAtTime(.08,t+.05);g.gain.exponentialRampToValueAtTime(.001,t+2.5);
+ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+2.6);
+}
+}
+</script>
+</body>
+</html>
