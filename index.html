@@ -62,10 +62,13 @@ main{position:relative;z-index:10}
 @property --fi{syntax:'<number>';inherits:false;initial-value:0}
 @property --wi{syntax:'<number>';inherits:false;initial-value:0}
 @keyframes fi{to{--fi:1}}@keyframes wi{to{--wi:1}}
-#face{position:absolute;left:50%;top:44%;width:min(92vw,560px);transform:translate(-50%,-50%) scale(var(--g,1));opacity:calc(var(--fo,1) * var(--fi));animation:fi 2.4s ease 1.9s forwards}
+#face{position:absolute;left:50%;top:44%;width:min(92vw,560px);transform:translate(-50%,-50%) scale(var(--g,1));opacity:calc(var(--fo,1) * var(--fi));animation:fi 1.2s ease 1.8s forwards}
 #wm{position:absolute;left:0;right:0;top:calc(44% - min(92vw,560px)*.34);text-align:center;font-weight:200;font-size:clamp(20px,4.4vw,34px);letter-spacing:.6em;padding-left:.6em;color:#efe6d6;text-shadow:0 0 24px rgba(236,214,178,.35);opacity:calc(var(--ws,1) * var(--wi));animation:wi 2.2s ease .3s forwards;z-index:3}
 #face .hd{fill:none;stroke:#e9e5df;stroke-opacity:.09;stroke-width:1;vector-effect:non-scaling-stroke}
-#face .br{opacity:.45}
+#face path{stroke-width:1 !important}
+#face .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s cubic-bezier(.5,0,.3,1) var(--d,2s) forwards}
+#face .lt{opacity:.45}
+@keyframes draw{to{stroke-dashoffset:0}}
 #face .iris{fill:url(#ir)}
 #face path{fill:none;stroke:#e9e5df;stroke-width:1.2;vector-effect:non-scaling-stroke}
 #face{filter:drop-shadow(0 0 5px rgba(236,214,178,.3))}
@@ -93,13 +96,23 @@ main{position:relative;z-index:10}
   <div id="dream"><img src="img/d1.webp" alt="" style="--x:-6%"><img src="img/d2.webp" alt="" style="--x:7%"><img src="img/d3.webp" alt="" style="--x:-4%"><img src="img/d4.webp" alt="" style="--x:5%"><img src="img/d5.webp" alt="" style="--x:-7%"><img src="img/d6.webp" alt="" style="--x:3%"></div>
   <div id="wm">INKSOMNIA</div>
   <svg id="face" viewBox="-200 -200 400 400" aria-hidden="true">
-   <path class="br" d="M-98,-48 Q-62,-62 -28,-50"/><path class="br" d="M98,-48 Q62,-62 28,-50"/>
+   <path class="dr" style="--d:2.0s" pathLength="1" d="M-104,-44 C-92,-56 -66,-62 -46,-58 C-38,-56 -32,-53 -27,-49"/>
+   <path class="dr" style="--d:2.0s" pathLength="1" d="M104,-44 C92,-56 66,-62 46,-58 C38,-56 32,-53 27,-49"/>
+   <path class="dr lt" style="--d:2.4s" pathLength="1" d="M-96,-22 C-82,-32 -44,-32 -28,-22"/>
+   <path class="dr lt" style="--d:2.4s" pathLength="1" d="M96,-22 C82,-32 44,-32 28,-22"/>
    <defs><clipPath id="cL"><path id="kL"/></clipPath><clipPath id="cR"><path id="kR"/></clipPath></defs>
    <g clip-path="url(#cL)"><circle class="iris" cx="-62" cy="-8" r="12"/><circle class="pu" cx="-62" cy="-8" r="4.5" fill="#050506"/></g>
    <g clip-path="url(#cR)"><circle class="iris" cx="62" cy="-8" r="12"/><circle class="pu" cx="62" cy="-8" r="4.5" fill="#050506"/></g>
    <path id="eL"/><path id="eR"/><g id="lsh"></g>
-   <path d="M-4,8 C-2,38 -14,50 -3,57 C5,60 11,57 14,52"/>
-   <path id="mth" d="M-22,100 Q0,107 22,100"/>
+   <path class="dr" style="--d:2.8s" pathLength="1" d="M-22,-40 C-16,-18 -14,8 -16,32 C-17,40 -22,44 -24,50"/>
+   <path class="dr" style="--d:3.2s" pathLength="1" d="M-24,50 C-30,55 -27,64 -17,63 C-12,63 -9,60 -6,61"/>
+   <path class="dr" style="--d:3.3s" pathLength="1" d="M24,50 C30,55 27,64 17,63 C12,63 9,60 6,61"/>
+   <path class="dr lt" style="--d:3.4s" pathLength="1" d="M-6,61 Q0,66 6,61"/>
+   <path class="dr lt" style="--d:3.4s" pathLength="1" d="M14,44 C18,46 21,48 24,50"/>
+   <path class="dr" style="--d:3.7s" pathLength="1" d="M-36,99 C-24,93 -12,88 -5,91 Q0,94 5,91 C12,88 24,93 36,99"/>
+   <path class="dr" style="--d:3.9s" pathLength="1" d="M-36,99 C-20,103 20,103 36,99"/>
+   <path class="dr lt" style="--d:4.1s" pathLength="1" d="M-26,109 C-14,121 14,121 26,109"/>
+   <path class="dr lt" style="--d:4.2s" pathLength="1" d="M-5,74 L-6,86 M5,74 L6,86"/>
   </svg>
   <svg id="eye" viewBox="-230 -200 460 400" aria-hidden="true">
    <defs><radialGradient id="ir"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#efe6d6"/><stop offset="1" stop-color="#8f8576"/></radialGradient>
