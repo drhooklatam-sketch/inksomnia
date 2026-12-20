@@ -397,6 +397,8 @@ function frame(t){
  let pyr=Math.max(bump(.73,.02),bump(.78,.016));pyr=pyr>0?Math.min(1,pyr*1.6)*(.75+.25*Math.sin(t/30)):0;
  const settle=ease(seg(hp,.82,.86));pyr=Math.max(pyr,settle);
  const zm=seg(hp,.88,1),zz=Math.exp(Math.log(70)*ease(zm));
+ {const st=$('#hero .stage'),SW=st.clientWidth,SH=st.clientHeight,sc=Math.max(SW/563,SH/1000)*1.05,rh=1000*sc,hy=(SH-rh)*.7+.71*rh,ew=$('#eye').clientWidth;
+  $('#eye').style.top=(hy-160*ew/460+ew*.02)+'px';}
  eye(1,pyr);const es2=$('#eye').style;es2.setProperty('--eo',pyr*(1-seg(hp,.985,1)));es2.setProperty('--es',zz);
  $('#eye').querySelector('#tri').style.opacity=pyr*(1-seg(hp,.9,.95));
  ['.dunes','.horizon','#orb','.desert'].forEach(q=>$(q).style.opacity=1-seg(hp,.86,.93));$('.desert').style.setProperty('--ds',1.05+.08*seg(hp,.5,.9));
