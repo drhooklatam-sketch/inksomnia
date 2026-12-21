@@ -460,9 +460,11 @@ const WA='';/* número de WhatsApp del estudio, solo dígitos con lada, p. ej. 1
 const WAMSG='Hola Inksomnia, ya me he tatuado antes y quiero agendar mi siguiente tatuaje.';
 $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'https://ig.me/m/inksomnia_tattoo_yyc';
 {const k=$('#skip'),e=$('#skipe');const tog=v=>{k.classList.toggle('open',v);e.setAttribute('aria-expanded',v)};
- setTimeout(()=>{k.classList.add('on');setTimeout(()=>{tog(true);setTimeout(()=>tog(false),3800)},900)},3500);
+ setTimeout(()=>{if(scrollY<innerHeight*.3){setTimeout(()=>{tog(true);setTimeout(()=>tog(false),3800)},900)}},3500);
  e.addEventListener('click',()=>tog(!k.classList.contains('open')));
- addEventListener('scroll',()=>{if(k.classList.contains('open')&&scrollY>innerHeight*.3)tog(false)},{passive:true});}
+ let ready=false;const vis=()=>{const past=$('#cartas').getBoundingClientRect().top<innerHeight*.6;k.classList.toggle('on',ready&&!past);if(past)tog(false)};
+ setTimeout(()=>{ready=true;vis()},3500);
+ addEventListener('scroll',()=>{if(k.classList.contains('open')&&scrollY>innerHeight*.3)tog(false);vis()},{passive:true});}
 /* ---------- sound (drone + braam) ---------- */
 let ac=null,au=null;
 $('#snd').addEventListener('click',async()=>{
