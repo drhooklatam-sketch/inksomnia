@@ -224,6 +224,10 @@ main{position:relative;z-index:10}
 #zoom .zr{margin:0 auto;max-width:44ch;padding:0 20px;color:#d8d2c8;font-size:15px}
 #zoom .zn{font-size:11px;color:var(--dim);min-height:44px}
 #zoom.on .zt{opacity:1}
+#toR{margin:3vh auto 0;min-height:48px;padding:12px 26px;border:1px solid rgba(239,230,214,.3);font-size:11px;letter-spacing:.3em;opacity:0;pointer-events:none;transition:opacity .8s}
+#toR.on{opacity:1;pointer-events:auto}
+#zoom .zb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#zoom .zy{min-height:46px;padding:12px 22px;border:1px solid rgba(239,230,214,.6);font-size:11px;letter-spacing:.28em;color:#fff;box-shadow:0 0 24px rgba(236,214,178,.2)}
 #reading{min-height:4.5em;margin:11vh auto 0;max-width:52ch;color:var(--dim);font-size:15px;transition:opacity .8s}
 @media(max-width:600px){.card{width:29vw}.front .nm{font-size:8px;letter-spacing:.2em}}
 </style>
@@ -233,6 +237,7 @@ main{position:relative;z-index:10}
  <p class="sub">No pienses mucho. La que te llame es la que ya traías en la cabeza.</p>
  <div class="deck" id="deck"></div>
  <p id="reading">&nbsp;</p>
+ <button id="toR" class="t">Continuar al ritual →</button>
 </section>
 
 <style>
@@ -346,18 +351,21 @@ $('#deck').innerHTML=CARDS.map((c,i)=>`<div class="card" role="button" tabindex=
 let pick=null;
 function expand(el){
  const c=CARDS[+el.dataset.i],r=el.getBoundingClientRect(),z=document.createElement('div');z.id='zoom';
- z.innerHTML=`<div class="zc" style="--c:${c.c}"><img src="img/${c.id}_foto.webp" alt="Tatuaje de ${c.n}"></div><div class="zt"><p class="zr"><span class="nm t"><b>${c.n}</b>${c.s}</span>${c.r}</p><button class="zn t">Continuar</button></div>`;
+ z.innerHTML=`<div class="zc" style="--c:${c.c}"><img src="img/${c.id}_foto.webp" alt="Tatuaje de ${c.n}"></div><div class="zt"><p class="zr"><span class="nm t"><b>${c.n}</b>${c.s}</span>${c.r}</p><div class="zb"><button class="zy t">Elegir esta carta →</button><button class="zn t">Ver las otras cartas</button></div></div>`;
  document.body.appendChild(z);const zc=z.querySelector('.zc');
  Object.assign(zc.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
  requestAnimationFrame(()=>requestAnimationFrame(()=>{z.classList.add('on');const ar=c.ar||.6;let h=Math.min(innerHeight*.5,innerWidth*.82/ar),w=h*ar;if(w>innerWidth*.9){w=innerWidth*.9;h=w/ar}
   const tp=Math.max(innerHeight*.1,innerHeight*.37-h/2);
   Object.assign(zc.style,{left:(innerWidth-w)/2+'px',top:tp+'px',width:w+'px',height:h+'px'});z.querySelector('.zt').style.top=(tp+h+innerHeight*.03)+'px'}));
- let done=false;const go=()=>{if(done)return;done=true;clearTimeout(t2);z.classList.remove('on');setTimeout(()=>z.remove(),900);$('#ritual').scrollIntoView({behavior:'smooth'})};
- const t2=setTimeout(go,6500);z.querySelector('.zn').addEventListener('click',go);braam();
+ let done=false;const close=()=>{if(done)return;done=true;z.classList.remove('on');setTimeout(()=>z.remove(),900)};
+ z.querySelector('.zn').addEventListener('click',close);
+ z.querySelector('.zy').addEventListener('click',()=>{pick=c;close();$('#reading').textContent=c.r+' Tu carta es la de '+c.n+'.';setTimeout(()=>$('#ritual').scrollIntoView({behavior:'smooth'}),400)});
+ z.addEventListener('keydown',e=>{if(e.key==='Escape')close()});braam();
 }
 const flip=el=>{
  const i=+el.dataset.i; pick=CARDS[i];
- document.querySelectorAll('.card').forEach(c=>c.classList.toggle('flip',c===el));
+ if(el.classList.contains('flip')){expand(el);return}
+ el.classList.add('flip');$('#toR').classList.add('on');
  const r=$('#reading'); r.style.opacity=0;
  setTimeout(()=>{r.textContent=pick.r+' Tu carta es la de '+pick.n+'.';r.style.opacity=1},700);
  braam();
@@ -365,6 +373,7 @@ const flip=el=>{
 };
 document.querySelectorAll('.card').forEach(c=>{c.addEventListener('click',()=>flip(c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip(c)}})});
 
+$('#toR').addEventListener('click',()=>$('#ritual').scrollIntoView({behavior:'smooth'}));
 /* ---------- quiz ---------- */
 const ans={};
 $('#qs').innerHTML=QS.map((q,i)=>`<div class="q${i?'':' on'}" data-i="${i}"><h4>${q.q}</h4><div class="opts">${q.o.map(o=>`<button data-k="${q.k}">${o}</button>`).join('')}</div></div>`).join('');
