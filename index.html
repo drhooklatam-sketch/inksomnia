@@ -115,7 +115,7 @@ body.open .bar{height:calc(var(--bar)*.55)}
 <style>
 main{position:relative;z-index:10}
 .scene{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;display:grid;place-items:center}
 #hero{height:660vh}
 .horizon{position:absolute;left:-10%;right:-10%;top:62%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,220,200,.55),transparent);box-shadow:0 0 40px 6px rgba(236,214,178,.14)}
 .orb{position:absolute;left:50%;top:62%;width:min(150vw,150vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,var(--y,10%));background:radial-gradient(circle at 50% 50%,#000 58%,rgba(236,214,178,.10) 66%,transparent 70%);box-shadow:inset 0 2px 0 rgba(255,240,220,.3)}
@@ -512,7 +512,7 @@ let lastMove=-1e9,tx=50,ty=46;const ptr={x:50,y:46};
 addEventListener('pointermove',e=>{const st=$('#hero .stage').getBoundingClientRect();ptr.x=(e.clientX-st.left)/st.width*100;ptr.y=(e.clientY-st.top)/st.height*100;lastMove=performance.now()},{passive:true});
 addEventListener('touchmove',e=>{const tch=e.touches[0],st=$('#hero .stage').getBoundingClientRect();ptr.x=(tch.clientX-st.left)/st.width*100;ptr.y=(tch.clientY-st.top)/st.height*100;lastMove=performance.now()},{passive:true});
 /* ---------- scroll engine ---------- */
-const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
+const prog=el=>{const r=el.getBoundingClientRect(),sh=el.querySelector('.stage')?.offsetHeight||innerHeight;return cl(-r.top/(r.height-sh))};
 const hero=$('#hero'),hl=[...document.querySelectorAll('#hl p')],vs=[...document.querySelectorAll('.vision')],
  tw=[...document.querySelectorAll('#tw span')],chap=$('#chap'),secs=[...document.querySelectorAll('[data-chap]')];
 const vsd=vs.map(v=>{const pl=v.querySelector('polyline');return{v,pl,len:0,dots:[...v.querySelectorAll('circle')],tat:v.querySelector('.tat'),fr:v.querySelector('.frame'),aura:v.querySelector('.aura'),halo:v.querySelector('.halo'),ph:v.querySelector('.ph'),cap:v.querySelector('.cap'),ch:v.querySelector('.chapter')}});
