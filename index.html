@@ -78,8 +78,14 @@ main{position:relative;z-index:10}
 .lines{position:absolute;bottom:calc(var(--bar) + 12vh);left:0;right:0;text-align:center;font-size:13px}
 .lines p{position:absolute;left:0;right:0;margin:0;opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s}
 .lines p.on{opacity:1;transform:none}
-.cue{position:absolute;bottom:calc(var(--bar) + 4vh);font-size:9px;color:var(--dim);animation:cue 2.6s ease-in-out infinite}
-@keyframes cue{50%{opacity:.25}}
+.cue{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 3vh);display:flex;flex-direction:column;align-items:center;gap:12px;font-size:11px;color:#cfc8bd;z-index:4}
+.cue span{animation:cin 1.6s ease 5s both}
+.cue i{position:relative;width:1px;height:46px;background:linear-gradient(rgba(239,230,214,.15),rgba(239,230,214,.7));animation:cin 1.6s ease 5.4s both;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-16px;width:1px;height:16px;background:#fff;box-shadow:0 0 6px #fff;animation:drop 2.2s ease-in-out 6s infinite}
+.cue b{width:9px;height:9px;border-right:1px solid #e9e5df;border-bottom:1px solid #e9e5df;transform:rotate(45deg);margin-top:-12px;animation:cin 1.6s ease 5.4s both,bob 2.2s ease-in-out 6s infinite}
+@keyframes cin{from{opacity:0;transform:translateY(-6px) rotate(var(--r,0deg))}}
+@keyframes drop{to{top:46px}}
+@keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
 </style>
 <main>
 <section class="scene" id="hero" data-chap="Prólogo · 3:33 a.m.">
@@ -114,7 +120,7 @@ main{position:relative;z-index:10}
    <g id="tri" fill="none" stroke="#e9e5df" stroke-width="1"><path id="trip" d="M0,-160 L185,160 L-185,160 Z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g id="rays" opacity="0"></g></g><path id="top" d=""/><path id="bot" d=""/><g id="lash"></g>
   </svg>
   <div class="lines t" id="hl"><p>Duermes.</p><p>O eso crees.</p><p>Otra vez esa imagen.</p></div>
-  <div class="cue t">Desliza</div>
+  <div class="cue"><span class="t">Desliza hacia abajo</span><i></i><b style="--r:45deg"></b></div>
  </div>
 </section>
 
@@ -409,7 +415,7 @@ function frame(t){
  $('#orb').style.setProperty('--y',(16-ease(seg(hp,.5,.95))*18)+'%');
  hl.forEach((p,i)=>p.classList.toggle('on',[hp>.03&&hp<.12,hp>.13&&hp<.23,hp>.7&&hp<.87][i]));
  document.body.classList.toggle('open',hp>.5);
- $('.cue').style.opacity=1-seg(hp,.02,.08);
+ $('.cue').style.opacity=1-seg(raw,.01,.05);
  for(const d of vsd){
   const p=prog(d.v);
   if(!d.len){d.len=d.pl.getTotalLength();d.pl.style.strokeDasharray=d.len}
