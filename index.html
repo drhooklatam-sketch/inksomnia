@@ -41,7 +41,40 @@ body.open .bar{height:calc(var(--bar)*.55)}
 <div id="nebula"></div>
 <canvas id="sky"></canvas>
 <div id="grain"></div>
-<div class="bar top"><span class="t">Inksomnia</span><button id="snd" class="t" aria-pressed="false"><i><b></b><b></b><b></b></i>Sonido</button></div>
+<div class="bar top"><button id="mnb" class="t" aria-expanded="false" aria-controls="menu"><i></i>Inksomnia</button><button id="snd" class="t" aria-pressed="false"><i><b></b><b></b><b></b></i>Sonido</button></div>
+
+<style>
+#mnb{display:flex;align-items:center;gap:12px;min-height:44px;font-size:10px;color:var(--dim)}
+#mnb i{position:relative;width:16px;height:1px;background:currentColor}
+#mnb i::before,#mnb i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:currentColor;transition:transform .4s}
+#mnb i::before{top:-5px}#mnb i::after{top:5px}
+#mnb:hover{color:var(--ink)}
+#menu{position:fixed;inset:0;z-index:49;background:rgba(3,3,4,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 4vh) clamp(24px,8vw,120px);opacity:0;pointer-events:none;transition:opacity .6s}
+#menu.on{opacity:1;pointer-events:auto}
+#menu nav{display:flex;flex-direction:column;gap:2.2vh;max-width:640px}
+#menu a{text-decoration:none;font-weight:200;font-size:clamp(17px,3.4vw,32px);letter-spacing:.18em;flex-wrap:wrap;text-transform:uppercase;color:#d9d3c9;display:flex;align-items:baseline;gap:14px;transform:translateY(10px);opacity:0;transition:color .3s,opacity .6s,transform .6s}
+#menu.on a{opacity:1;transform:none}
+#menu a:hover{color:#fff;text-shadow:0 0 18px rgba(236,214,178,.4)}
+#menu a small{font-size:10px;letter-spacing:.3em;color:var(--dim)}
+#menu a em{font-style:normal;font-size:9px;letter-spacing:.3em;padding:4px 8px;border:1px solid rgba(239,230,214,.4);color:#efe6d6;align-self:center}
+#menu .sep{height:1px;width:60px;background:rgba(239,230,214,.25);margin:1.5vh 0}
+#mnx{position:absolute;top:calc(var(--bar) + 2vh);right:clamp(16px,4vw,48px);min-width:44px;min-height:44px;font-size:22px;color:var(--dim)}
+</style>
+<div id="menu" role="dialog" aria-label="Menú">
+ <button id="mnx" aria-label="Cerrar menú">×</button>
+ <nav>
+  <a href="https://www.inksomniatattoo.ca/" target="_blank" rel="noopener">Sitio principal</a>
+  <a href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">Reservar cita</a>
+  <a id="gift" href="https://wa.me/14039781811" target="_blank" rel="noopener">Tarjetas de regalo <em>Regalo</em></a>
+  <div class="sep"></div>
+  <a href="https://www.inksomniatattoo.ca/matias-roman" target="_blank" rel="noopener">Mati <small>Realismo · Negro y gris</small></a>
+  <a href="https://www.inksomniatattoo.ca/gaby-madrid" target="_blank" rel="noopener">Gaby <small>Línea fina · Tinta roja</small></a>
+  <div class="sep"></div>
+  <a href="https://www.inksomniatattoo.ca/faq" target="_blank" rel="noopener">Preguntas frecuentes</a>
+  <a href="https://www.inksomniatattoo.ca/aftercare-instructions" target="_blank" rel="noopener">Cuidados del tatuaje</a>
+  <a href="https://www.inksomniatattoo.ca/contact-us" target="_blank" rel="noopener">Contacto</a>
+ </nav>
+</div>
 <div class="bar bot"><span class="t" id="chap">Prólogo · 3:33 a.m.</span><a class="t" href="#ritual">Apartar</a></div>
 
 <style>
@@ -525,6 +558,12 @@ $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'htt
  let done=false;const io=new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;let t0=null;
   const run=t=>{t0??=t;const k=(t-t0)/2600;const v=k<.5?50+50*Math.sin(k*2*Math.PI):50+40*Math.sin(k*2*Math.PI)*(1-k);set(Math.max(0,Math.min(100,v)).toFixed(1));r.value=v;if(k<1)requestAnimationFrame(run);else{set(50);r.value=50}};
   requestAnimationFrame(run)},{threshold:.6});io.observe(ba);}
+
+/* ---------- menú ---------- */
+{const m=$('#menu'),b=$('#mnb');$('#gift').href='https://wa.me/14039781811?text='+encodeURIComponent('Hola Inksomnia, me interesa una tarjeta de regalo. ¿Cómo funciona?');
+ const set=v=>{m.classList.toggle('on',v);b.setAttribute('aria-expanded',v);[...m.querySelectorAll('a')].forEach((a,i)=>a.style.transitionDelay=v?(i*.05)+'s':'0s')};
+ b.addEventListener('click',()=>set(!m.classList.contains('on')));$('#mnx').addEventListener('click',()=>set(false));
+ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
 /* ---------- sound (drone + braam) ---------- */
 let ac=null,au=null;
 $('#snd').addEventListener('click',async()=>{
