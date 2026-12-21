@@ -41,7 +41,7 @@ body.open .bar{height:calc(var(--bar)*.55)}
 <div id="nebula"></div>
 <canvas id="sky"></canvas>
 <div id="grain"></div>
-<div class="bar top"><button id="mnb" class="t" aria-expanded="false" aria-controls="menu"><i></i>Inksomnia</button><button id="snd" class="t" aria-pressed="false"><i><b></b><b></b><b></b></i>Sonido</button></div>
+<div class="bar top"><button id="mnb" class="t" data-snd aria-expanded="false" aria-controls="menu"><i></i>Inksomnia</button><button id="snd" class="t" aria-pressed="false"><i><b></b><b></b><b></b></i>Sonido</button></div>
 
 <style>
 #mnb{display:flex;align-items:center;gap:12px;min-height:44px;font-size:10px;color:var(--dim)}
@@ -61,18 +61,19 @@ body.open .bar{height:calc(var(--bar)*.55)}
 #mnx{position:absolute;top:calc(var(--bar) + 2vh);right:clamp(16px,4vw,48px);min-width:44px;min-height:44px;font-size:22px;color:var(--dim)}
 </style>
 <div id="menu" role="dialog" aria-label="Menú">
- <button id="mnx" aria-label="Cerrar menú">×</button>
+ <button id="mnx" data-snd aria-label="Cerrar menú">×</button>
  <nav>
-  <a href="https://www.inksomniatattoo.ca/" target="_blank" rel="noopener">Sitio principal</a>
-  <a href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">Reservar cita</a>
-  <a id="gift" href="https://wa.me/14039781811" target="_blank" rel="noopener">Tarjetas de regalo <em>Regalo</em></a>
+  <a data-snd href="https://www.inksomniatattoo.ca/" target="_blank" rel="noopener">Sitio principal</a>
+  <a data-snd href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">Reservar cita</a>
+  <a data-snd id="gift" href="https://wa.me/14039781811" target="_blank" rel="noopener">Tarjetas de regalo <em>Regalo</em></a>
   <div class="sep"></div>
-  <a href="https://www.inksomniatattoo.ca/matias-roman" target="_blank" rel="noopener">Mati <small>Realismo · Negro y gris</small></a>
-  <a href="https://www.inksomniatattoo.ca/gaby-madrid" target="_blank" rel="noopener">Gaby <small>Línea fina · Tinta roja</small></a>
+  <a data-snd href="mati.html">Mati <small>Realismo · Negro y gris</small></a>
+  <a data-snd href="gaby.html">Gaby <small>Línea fina · Tinta roja</small></a>
   <div class="sep"></div>
-  <a href="https://www.inksomniatattoo.ca/faq" target="_blank" rel="noopener">Preguntas frecuentes</a>
-  <a href="https://www.inksomniatattoo.ca/aftercare-instructions" target="_blank" rel="noopener">Cuidados del tatuaje</a>
-  <a href="https://www.inksomniatattoo.ca/contact-us" target="_blank" rel="noopener">Contacto</a>
+  <a data-snd href="https://wa.me/14039781811" target="_blank" rel="noopener">Atención y citas <small>WhatsApp</small></a>
+  <a data-snd href="https://www.inksomniatattoo.ca/faq" target="_blank" rel="noopener">Preguntas frecuentes</a>
+  <a data-snd href="https://www.inksomniatattoo.ca/aftercare-instructions" target="_blank" rel="noopener">Cuidados del tatuaje</a>
+  <a data-snd href="https://www.inksomniatattoo.ca/contact-us" target="_blank" rel="noopener">Contacto</a>
  </nav>
 </div>
 <div class="bar bot"><span class="t" id="chap">Prólogo · 3:33 a.m.</span><a class="t" href="#ritual">Apartar</a></div>
@@ -343,6 +344,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(233,229,223,.25)}
  <p style="margin-top:5vh;font-size:15px;color:var(--ink)">¿Qué no te deja dormir?</p>
 </footer>
 
+<script src="ui.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),
@@ -561,7 +563,7 @@ $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'htt
 
 /* ---------- menú ---------- */
 {const m=$('#menu'),b=$('#mnb');$('#gift').href='https://wa.me/14039781811?text='+encodeURIComponent('Hola Inksomnia, me interesa una tarjeta de regalo. ¿Cómo funciona?');
- const set=v=>{m.classList.toggle('on',v);b.setAttribute('aria-expanded',v);[...m.querySelectorAll('a')].forEach((a,i)=>a.style.transitionDelay=v?(i*.05)+'s':'0s')};
+ const set=v=>{m.classList.toggle('on',v);b.setAttribute('aria-expanded',v);[...m.querySelectorAll('a')].forEach((a,i)=>a.style.transitionDelay=v?(i*.05)+'s':'0s');window.ui&&(v?ui.open():ui.close())};
  b.addEventListener('click',()=>set(!m.classList.contains('on')));$('#mnx').addEventListener('click',()=>set(false));
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
 /* ---------- sound (drone + braam) ---------- */

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mati · Inksomnia Tattoo</title>
+<meta name="claude:search" content="Página de artista de un estudio de tatuajes en Calgary: Mati, Realismo · Negro y gris. Galería de trabajos reales con estética nocturna y cinematográfica, menú con sonidos tipo videojuego y botón para agendar por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#030304;--ink:#e9e5df;--dim:#8d8a86;--bar:7vh}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.t{text-transform:uppercase;letter-spacing:.42em;font-weight:300}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#nebula{position:fixed;inset:0;z-index:0;background:url(img/bg_sky.webp) center/cover no-repeat;opacity:.6;transform:scale(1.08);animation:neb 60s ease-in-out infinite alternate}
+@keyframes neb{to{transform:scale(1.18) translate(-2%,1%)}}
+#grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-4%)}75%{transform:translate(-4%,-1%)}}
+.bar{position:fixed;left:0;right:0;height:calc(var(--bar)*.6);min-height:44px;background:#000;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);font-size:10px;color:var(--dim)}
+.bar.top{top:0}.bar.bot{bottom:0}
+.bar a{text-decoration:none}
+</style>
+</head>
+<body>
+<div id="nebula"></div><div id="grain"></div>
+<div class="bar top"><button id="mnb" class="t" data-snd aria-expanded="false" aria-controls="menu"><i></i>Inksomnia</button><a class="t" href="index.html" data-snd>Inicio</a></div>
+<style>
+#mnb{display:flex;align-items:center;gap:12px;min-height:44px;font-size:10px;color:var(--dim)}
+#mnb i{position:relative;width:16px;height:1px;background:currentColor}
+#mnb i::before,#mnb i::after{content:"";position:absolute;left:0;width:16px;height:1px;background:currentColor;transition:transform .4s}
+#mnb i::before{top:-5px}#mnb i::after{top:5px}
+#mnb:hover{color:var(--ink)}
+#menu{position:fixed;inset:0;z-index:49;background:rgba(3,3,4,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 4vh) clamp(24px,8vw,120px);opacity:0;pointer-events:none;transition:opacity .6s}
+#menu.on{opacity:1;pointer-events:auto}
+#menu nav{display:flex;flex-direction:column;gap:2.2vh;max-width:640px}
+#menu a{text-decoration:none;font-weight:200;font-size:clamp(17px,3.4vw,32px);letter-spacing:.18em;flex-wrap:wrap;text-transform:uppercase;color:#d9d3c9;display:flex;align-items:baseline;gap:14px;transform:translateY(10px);opacity:0;transition:color .3s,opacity .6s,transform .6s}
+#menu.on a{opacity:1;transform:none}
+#menu a:hover{color:#fff;text-shadow:0 0 18px rgba(236,214,178,.4)}
+#menu a small{font-size:10px;letter-spacing:.3em;color:var(--dim)}
+#menu a em{font-style:normal;font-size:9px;letter-spacing:.3em;padding:4px 8px;border:1px solid rgba(239,230,214,.4);color:#efe6d6;align-self:center}
+#menu .sep{height:1px;width:60px;background:rgba(239,230,214,.25);margin:1.5vh 0}
+#mnx{position:absolute;top:calc(var(--bar) + 2vh);right:clamp(16px,4vw,48px);min-width:44px;min-height:44px;font-size:22px;color:var(--dim)}
+</style>
+<div id="menu" role="dialog" aria-label="Menú">
+ <button id="mnx" data-snd aria-label="Cerrar menú">×</button>
+ <nav>
+  <a data-snd href="https://www.inksomniatattoo.ca/" target="_blank" rel="noopener">Sitio principal</a>
+  <a data-snd href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">Reservar cita</a>
+  <a data-snd id="gift" href="https://wa.me/14039781811" target="_blank" rel="noopener">Tarjetas de regalo <em>Regalo</em></a>
+  <div class="sep"></div>
+  <a data-snd href="mati.html">Mati <small>Realismo · Negro y gris</small></a>
+  <a data-snd href="gaby.html">Gaby <small>Línea fina · Tinta roja</small></a>
+  <div class="sep"></div>
+  <a data-snd href="https://wa.me/14039781811" target="_blank" rel="noopener">Atención y citas <small>WhatsApp</small></a>
+  <a data-snd href="https://www.inksomniatattoo.ca/faq" target="_blank" rel="noopener">Preguntas frecuentes</a>
+  <a data-snd href="https://www.inksomniatattoo.ca/aftercare-instructions" target="_blank" rel="noopener">Cuidados del tatuaje</a>
+  <a data-snd href="https://www.inksomniatattoo.ca/contact-us" target="_blank" rel="noopener">Contacto</a>
+ </nav>
+</div>
+<div class="bar bot"><span class="t">Mati · Realismo · Negro y gris</span><a class="t" href="#agenda" data-snd>Agendar</a></div>
+
+<style>
+main{position:relative;z-index:10}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:calc(var(--bar) + 8vh) clamp(16px,6vw,96px) 8vh;max-width:1240px;margin:0 auto}
+.hero .ph{position:relative;aspect-ratio:3/5;max-height:76vh;justify-self:center;width:100%;max-width:420px;border:1px solid rgba(243,231,211,.45);box-shadow:0 0 80px rgba(236,214,178,.14);overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;filter:contrast(1.05);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.08)}}
+.hero .k{font-size:10px;color:var(--dim);margin:0 0 3vh}
+.hero h1{font-weight:200;font-size:clamp(44px,9vw,110px);letter-spacing:.3em;line-height:1;margin:0 0 2vh;text-transform:uppercase}
+.hero .s{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:#cfc8bd;margin:0 0 4vh}
+.hero .ln{width:120px;height:1px;background:#efe6d6;box-shadow:0 0 12px #efe6d6;margin:0 0 4vh}
+.hero p.i{color:#bdb6ac;max-width:42ch;margin:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero .ln{margin-inline:auto}.hero p.i{margin-inline:auto}.hero .ph{max-width:300px;order:2}}
+</style>
+<main>
+<section class="hero">
+ <div>
+  <p class="k t">Artista · Inksomnia Tattoo</p>
+  <h1>Mati</h1>
+  <p class="s">Realismo · Negro y gris</p>
+  <div class="ln"></div>
+  <p class="i">Sombras, detalle y profundidad. Piezas en negro y gris que parecen respirar sobre la piel: retratos, simbolismo, reloj, fe, mitología.</p>
+ </div>
+ <div class="ph"><img src="img/mati_foto.webp" alt="Trabajo de Mati"></div>
+</section>
+
+<style>
+.quote{min-height:60vh;display:grid;place-items:center;text-align:center;padding:10vh 6vw}
+.quote h2{font-weight:200;font-size:clamp(22px,4.4vw,44px);line-height:1.6;letter-spacing:.3em;text-transform:uppercase;margin:0}
+.quote h2 span{display:block;opacity:.1;transition:opacity 1.2s}.quote h2 span.on{opacity:1}
+</style>
+<section class="quote"><h2><span>Hay imágenes que</span><span>se quedan contigo.</span><span>Mati las vuelve piel.</span></h2></section>
+
+<style>
+.gal{max-width:1240px;margin:0 auto;padding:4vh clamp(12px,4vw,48px) 10vh}
+.gal h3{font-weight:200;font-size:clamp(20px,3vw,28px);letter-spacing:.38em;text-transform:uppercase;text-align:center;margin:0 0 5vh}
+.grid{columns:3 260px;column-gap:14px}
+.gi{display:block;width:100%;margin:0 0 14px;padding:0;break-inside:avoid;overflow:hidden;border:1px solid rgba(243,231,211,.14);position:relative;opacity:0;transform:translateY(20px);transition:opacity 1s,transform 1s,border-color .4s,box-shadow .4s}
+.gi.on{opacity:1;transform:none}
+.gi img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.88) contrast(1.06);transition:filter .5s,transform .8s}
+.gi:hover{border-color:rgba(243,231,211,.5);box-shadow:0 0 40px rgba(236,214,178,.16)}
+.gi:hover img{filter:brightness(1) contrast(1.06);transform:scale(1.03)}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(3,3,4,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img{max-width:92vw;max-height:80vh;border:1px solid rgba(243,231,211,.4)}
+#lb button{position:absolute;min-width:48px;min-height:48px;font-size:22px;color:#cfc8bd}
+#lbx{top:3vh;right:4vw}#lbp{left:2vw;top:50%}#lbn{right:2vw;top:50%}
+</style>
+<section class="gal"><h3>Trabajos</h3><div class="grid" id="grid"><button class="gi" data-snd data-i="0" style="aspect-ratio:675/1200"><img src="img/g/mati_angel.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="1" style="aspect-ratio:675/1200"><img src="img/g/mati_azteca_brazo.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="2" style="aspect-ratio:900/1200"><img src="img/g/mati_azteca_mano.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="3" style="aspect-ratio:675/1200"><img src="img/g/mati_buenavida.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="4" style="aspect-ratio:900/900"><img src="img/g/mati_hannya.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="5" style="aspect-ratio:675/1200"><img src="img/g/mati_justicia.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="6" style="aspect-ratio:675/1200"><img src="img/g/mati_leon.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="7" style="aspect-ratio:900/929"><img src="img/g/mati_peonias.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="8" style="aspect-ratio:900/1173"><img src="img/g/mati_reloj.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="9" style="aspect-ratio:675/1200"><img src="img/g/mati_serpiente.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="10" style="aspect-ratio:900/900"><img src="img/g/mati_virgen.webp" alt="Tatuaje de Mati" loading="lazy"></button><button class="gi" data-snd data-i="11" style="aspect-ratio:675/1200"><img src="img/g/mati_zeus.webp" alt="Tatuaje de Mati" loading="lazy"></button></div></section>
+<div id="lb" role="dialog" aria-label="Foto"><img id="lbi" alt=""><button id="lbx" data-snd aria-label="Cerrar">×</button><button id="lbp" data-snd aria-label="Anterior">‹</button><button id="lbn" data-snd aria-label="Siguiente">›</button></div>
+
+<style>
+#agenda{min-height:80vh;display:grid;place-items:center;text-align:center;padding:12vh 6vw 18vh}
+#agenda h3{font-weight:200;font-size:clamp(22px,3.6vw,36px);letter-spacing:.34em;text-transform:uppercase;margin:0 0 2vh}
+#agenda p{color:var(--dim);max-width:44ch;margin:0 auto 5vh}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.cta a{min-height:52px;display:inline-flex;align-items:center;padding:14px 26px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(233,229,223,.3);transition:box-shadow .4s,border-color .4s}
+.cta a:hover{border-color:rgba(243,231,211,.7);box-shadow:0 0 30px rgba(236,214,178,.25)}
+.cta .main{border-color:#f3e7d3;background:rgba(243,231,211,.08);box-shadow:0 0 34px rgba(236,214,178,.3);color:#fff}
+</style>
+<section id="agenda">
+ <div>
+  <h3>Tu idea, en manos de Mati</h3>
+  <p>Cuéntanos qué no te deja dormir. Manda tu idea y una foto de referencia, o aparta tu cita directo.</p>
+  <div class="cta">
+   <a class="main" data-snd href="https://wa.me/14039781811?text=Hola%20Inksomnia%2C%20quiero%20agendar%20un%20tatuaje%20con%20Mati." target="_blank" rel="noopener">Agendar con Mati por WhatsApp</a>
+   <a data-snd href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">Reservar en línea</a>
+   <a data-snd href="https://www.inksomniatattoo.ca/matias-roman" target="_blank" rel="noopener">Perfil en el sitio</a>
+  </div>
+ </div>
+</section>
+</main>
+<script src="ui.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+/* menú */
+const m=$('#menu'),b=$('#mnb');$('#gift').href='https://wa.me/14039781811?text='+encodeURIComponent('Hola Inksomnia, me interesa una tarjeta de regalo. ¿Cómo funciona?');
+const set=v=>{m.classList.toggle('on',v);b.setAttribute('aria-expanded',v);[...m.querySelectorAll('a')].forEach((a,i)=>a.style.transitionDelay=v?(i*.05)+'s':'0s');v?ui.open():ui.close()};
+b.addEventListener('click',()=>set(!m.classList.contains('on')));$('#mnx').addEventListener('click',()=>set(false));
+addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);lbSet(-1)}});
+/* aparición */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.gi').forEach(g=>io.observe(g));
+const qs=[...document.querySelectorAll('.quote span')];const qo=new IntersectionObserver(es=>{if(es[0].isIntersecting){qs.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),i*700));qo.disconnect()}},{threshold:.6});qo.observe($('.quote'));
+/* visor */
+const G=[...document.querySelectorAll('.gi img')].map(i=>i.src);let cur=-1;
+const lbSet=i=>{cur=i;$('#lb').classList.toggle('on',i>=0);if(i>=0)$('#lbi').src=G[i]};
+document.querySelectorAll('.gi').forEach(g=>g.addEventListener('click',()=>lbSet(+g.dataset.i)));
+$('#lbx').addEventListener('click',()=>lbSet(-1));$('#lbp').addEventListener('click',()=>lbSet((cur-1+G.length)%G.length));$('#lbn').addEventListener('click',()=>lbSet((cur+1)%G.length));
+addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='ArrowLeft')lbSet((cur-1+G.length)%G.length);if(e.key==='ArrowRight')lbSet((cur+1)%G.length)});
+}
+</script>
+</body>
+</html>
