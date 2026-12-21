@@ -245,6 +245,17 @@ footer p{margin:.4em 0;color:var(--dim);font-size:14px}
 footer a{text-decoration:none;border-bottom:1px solid rgba(233,229,223,.25)}
 </style>
 </main>
+
+<style>
+#skip{position:fixed;z-index:48;right:clamp(12px,3vw,28px);top:calc(var(--bar) + 14px);display:flex;align-items:center;gap:4px;background:rgba(8,8,9,.82);backdrop-filter:blur(8px);border:1px solid rgba(239,230,214,.28);box-shadow:0 0 30px rgba(236,214,178,.12);opacity:0;transform:translateY(-10px);transition:opacity .9s,transform .9s;pointer-events:none}
+#skip.on{opacity:1;transform:none;pointer-events:auto}
+#skip a{display:flex;flex-direction:column;padding:10px 6px 10px 16px;text-decoration:none;min-height:44px;justify-content:center}
+#skip a b{font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff}
+#skip a span{font-size:12px;color:var(--dim);margin-top:2px}
+#skip a:hover b{text-shadow:0 0 12px rgba(236,214,178,.6)}
+#skip button{width:40px;min-height:44px;color:var(--dim);font-size:18px}
+</style>
+<div id="skip" role="dialog" aria-label="Saltar el insomnio"><a id="skipa" href="#" target="_blank" rel="noopener"><b>Saltar insomnio →</b><span>Yo ya me he tatuado</span></a><button id="skipx" aria-label="Cerrar">×</button></div>
 <footer data-chap="Epílogo">
  <p class="wm">INKSOMNIA</p><div class="ln"></div>
  <p class="t" style="font-size:10px;margin-bottom:4vh">Tattoo · Calgary</p>
@@ -439,6 +450,13 @@ function frame(t){
 }
 requestAnimationFrame(frame);
 
+
+/* ---------- saltar insomnio → WhatsApp ---------- */
+const WA='';/* número de WhatsApp del estudio, solo dígitos con lada, p. ej. 14035550000 */
+const WAMSG='Hola Inksomnia, ya me he tatuado antes y quiero agendar mi siguiente tatuaje.';
+$('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'https://ig.me/m/inksomnia_tattoo_yyc';
+let skipClosed=false;setTimeout(()=>{if(!skipClosed)$('#skip').classList.add('on')},3500);
+$('#skipx').addEventListener('click',()=>{skipClosed=true;$('#skip').classList.remove('on')});
 /* ---------- sound (drone + braam) ---------- */
 let ac=null,au=null;
 $('#snd').addEventListener('click',async()=>{
