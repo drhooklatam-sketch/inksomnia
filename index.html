@@ -151,6 +151,31 @@ main{position:relative;z-index:10}
  <div class="stage"><h2 id="tw"></h2></div>
 </section>
 
+
+<style>
+#proceso{padding:16vh clamp(16px,4vw,48px) 6vh;text-align:center;position:relative;z-index:10}
+#proceso h3{font-weight:200;font-size:clamp(20px,3.2vw,30px);margin:0 0 1.5vh;letter-spacing:.38em;text-transform:uppercase}
+.ba{position:relative;width:min(80vw,380px);aspect-ratio:3/5;margin:5vh auto 0;border:1px solid rgba(243,231,211,.45);box-shadow:0 0 60px rgba(236,214,178,.12);overflow:hidden;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .bf{position:absolute;inset:0;background:#070708;clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ba .bf i{position:absolute;inset:0;background:#efe6d6;-webkit-mask:url(img/mati.webp) center/cover no-repeat;mask:url(img/mati.webp) center/cover no-repeat;filter:drop-shadow(0 0 4px rgba(236,214,178,.5))}
+.ba .hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:1px;background:#efe6d6;box-shadow:0 0 10px #efe6d6;pointer-events:none}
+.ba .hd b{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:1px solid #efe6d6;background:rgba(8,8,9,.75);display:grid;place-items:center;font-weight:300;font-size:14px;color:#efe6d6}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba .lb{position:absolute;bottom:12px;font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:#efe6d6;text-shadow:0 0 8px #000;pointer-events:none}
+.ba .lb.l{left:14px}.ba .lb.r{right:14px}
+#proceso .cap2{color:var(--dim);font-size:14px;max-width:42ch;margin:3vh auto 0}
+</style>
+<section id="proceso" data-chap="III · El proceso">
+ <p class="k t">III · El proceso</p>
+ <h3>Del trazo a la piel</h3>
+ <p class="sub" style="margin-bottom:0">Así lo hace Mati. Desliza para ver cómo una línea se vuelve una pieza.</p>
+ <div class="ba" id="ba"><img src="img/mati_foto.webp" alt="Tatuaje de reloj con ojo, por Mati"><div class="bf"><i></i></div><div class="hd"><b>⟷</b></div>
+  <span class="lb l">Trazo</span><span class="lb r">Piel</span>
+  <input id="bar" type="range" min="0" max="100" value="50" aria-label="Comparar trazo y tatuaje terminado"></div>
+ <p class="cap2">Realismo en negro y gris · Mati</p>
+</section>
+
 <style>
 #cartas{min-height:100vh;padding:calc(var(--bar) + 12vh) clamp(16px,4vw,48px) 14vh;text-align:center}
 .k{font-size:10px;color:var(--dim);margin:0 0 3vh}
@@ -192,8 +217,8 @@ main{position:relative;z-index:10}
 #reading{min-height:4.5em;margin:11vh auto 0;max-width:52ch;color:var(--dim);font-size:15px;transition:opacity .8s}
 @media(max-width:600px){.card{width:29vw}.front .nm{font-size:8px;letter-spacing:.2em}}
 </style>
-<section id="cartas" data-chap="III · La lectura">
- <p class="k t">III · La lectura</p>
+<section id="cartas" data-chap="IV · La lectura">
+ <p class="k t">IV · La lectura</p>
  <h3>Escoge una carta</h3>
  <p class="sub">No pienses mucho. La que te llame es la que ya traías en la cabeza.</p>
  <div class="deck" id="deck"></div>
@@ -221,8 +246,8 @@ main{position:relative;z-index:10}
 .note{font-size:13px;color:var(--dim);margin-top:3vh}
 .again{margin-top:4vh;font-size:10px;color:var(--dim);min-height:44px}
 </style>
-<section id="ritual" data-chap="IV · El ritual">
- <p class="k t">IV · El ritual</p>
+<section id="ritual" data-chap="V · El ritual">
+ <p class="k t">V · El ritual</p>
  <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
  <div id="qs"></div>
  <div id="out">
@@ -465,6 +490,12 @@ $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'htt
  let ready=false;const vis=()=>{const past=$('#cartas').getBoundingClientRect().top<innerHeight*.6;k.classList.toggle('on',ready&&!past);if(past)tog(false)};
  setTimeout(()=>{ready=true;vis()},3500);
  addEventListener('scroll',()=>{if(k.classList.contains('open')&&scrollY>innerHeight*.3)tog(false);vis()},{passive:true});}
+
+/* ---------- antes/después ---------- */
+{const ba=$('#ba'),r=$('#bar');const set=v=>ba.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));
+ let done=false;const io=new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;let t0=null;
+  const run=t=>{t0??=t;const k=(t-t0)/2600;const v=k<.5?50+50*Math.sin(k*2*Math.PI):50+40*Math.sin(k*2*Math.PI)*(1-k);set(Math.max(0,Math.min(100,v)).toFixed(1));r.value=v;if(k<1)requestAnimationFrame(run);else{set(50);r.value=50}};
+  requestAnimationFrame(run)},{threshold:.6});io.observe(ba);}
 /* ---------- sound (drone + braam) ---------- */
 let ac=null,au=null;
 $('#snd').addEventListener('click',async()=>{
