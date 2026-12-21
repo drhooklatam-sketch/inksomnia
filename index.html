@@ -51,7 +51,7 @@ body.open .bar{height:calc(var(--bar)*.55)}
 #mnb:hover{color:var(--ink)}
 #menu{position:fixed;inset:0;z-index:49;background:rgba(3,3,4,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;padding:calc(var(--bar) + 4vh) clamp(24px,8vw,120px);opacity:0;pointer-events:none;transition:opacity .6s}
 #menu.on{opacity:1;pointer-events:auto}
-#menu nav{display:flex;flex-direction:column;gap:2.2vh;max-width:640px}
+#menu nav{position:relative;z-index:1;display:flex;flex-direction:column;gap:2.2vh;max-width:640px}
 #menu a{text-decoration:none;font-weight:200;font-size:clamp(17px,3.4vw,32px);letter-spacing:.18em;flex-wrap:wrap;text-transform:uppercase;color:#d9d3c9;display:flex;align-items:baseline;gap:14px;transform:translateY(10px);opacity:0;transition:color .3s,opacity .6s,transform .6s}
 #menu.on a{opacity:1;transform:none}
 #menu a:hover{color:#fff;text-shadow:0 0 18px rgba(236,214,178,.4)}
@@ -63,7 +63,7 @@ body.open .bar{height:calc(var(--bar)*.55)}
 #menu nav{flex:1 1 auto}
 #menu a{transform:perspective(700px) rotateX(-75deg) translateY(6px);transform-origin:50% 0}
 #menu.on a{transform:none}
-.mcards{display:flex;gap:16px;perspective:1200px;flex:none}
+.mcards{position:relative;z-index:1;display:flex;gap:16px;perspective:1200px;flex:none}
 .mc{width:clamp(90px,11vw,150px);aspect-ratio:3/5;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,0,.2,1);opacity:0;translate:0 20px}
 #menu.on .mc{opacity:1;translate:0 0;transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .8s,translate .8s}
 #menu.on .mc:nth-child(2){transition-delay:0s,.12s,.12s}#menu.on .mc:nth-child(3){transition-delay:0s,.24s,.24s}
@@ -77,9 +77,24 @@ body.open .bar{height:calc(var(--bar)*.55)}
 .mfr.gift svg{width:46%}
 .mfr.gift b{font-weight:300;font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-align:center;line-height:1.8;color:#efe6d6}
 @media(max-width:760px){#menu{flex-direction:column;align-items:flex-start;justify-content:center;gap:4vh}.mc{width:22vw}}
+
+.mring{position:absolute;right:-12vmax;top:50%;width:min(110vmin,820px);height:auto;translate:0 -50%;opacity:0;transition:opacity 1.4s;pointer-events:none;animation:mrot 120s linear infinite}
+#menu.on .mring{opacity:.9}
+@keyframes mrot{to{rotate:360deg}}
+#menu::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(214,169,111,.10),transparent 60%);pointer-events:none}
+#menu nav a::before{content:"";width:5px;height:5px;border-radius:50%;background:#efe6d6;box-shadow:0 0 8px #efe6d6;align-self:center;opacity:0;transition:opacity .3s;margin-left:-19px}
+#menu nav a:hover::before,#menu nav a:focus-visible::before{opacity:1}
+@media(max-width:760px){.mring{right:auto;left:50%;top:auto;bottom:-38vmax;width:120vmax;translate:-50% 0}#menu.on .mring{opacity:.7}}
 #mnx{position:absolute;top:calc(var(--bar) + 2vh);right:clamp(16px,4vw,48px);min-width:44px;min-height:44px;font-size:22px;color:var(--dim)}
 </style>
 <div id="menu" role="dialog" aria-label="Menú">
+ <svg class="mring" viewBox="-300 -300 600 600" aria-hidden="true" fill="none" stroke="#efe6d6">
+  <circle r="280" stroke-opacity=".10"/><circle r="250" stroke-opacity=".16" stroke-dasharray="2 10"/><circle r="200" stroke-opacity=".08"/>
+  <path d="M0-180L156 90L-156 90Z" stroke-opacity=".14"/><path d="M0 180L156-90L-156-90Z" stroke-opacity=".08"/>
+  <path d="M-60 0Q0-38 60 0Q0 38-60 0Z" stroke-opacity=".3"/><circle r="15" fill="#efe6d6" fill-opacity=".25" stroke="none"/>
+  <g stroke-opacity=".22"><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(0)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(10)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(20)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(30)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(40)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(50)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(60)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(70)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(80)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(90)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(100)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(110)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(120)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(130)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(140)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(150)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(160)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(170)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(180)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(190)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(200)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(210)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(220)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(230)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(240)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(250)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(260)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(270)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(280)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(290)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(300)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(310)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(320)"/><line x1="0" y1="-262" x2="0" y2="-290" transform="rotate(330)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(340)"/><line x1="0" y1="-262" x2="0" y2="-272" transform="rotate(350)"/></g>
+  <g fill="#efe6d6" fill-opacity=".35" stroke="none" font-size="14" font-family="serif" text-anchor="middle"><text transform="rotate(0) translate(0,-226)">♈︎</text><text transform="rotate(30) translate(0,-226)">♉︎</text><text transform="rotate(60) translate(0,-226)">♊︎</text><text transform="rotate(90) translate(0,-226)">♋︎</text><text transform="rotate(120) translate(0,-226)">♌︎</text><text transform="rotate(150) translate(0,-226)">♍︎</text><text transform="rotate(180) translate(0,-226)">♎︎</text><text transform="rotate(210) translate(0,-226)">♏︎</text><text transform="rotate(240) translate(0,-226)">♐︎</text><text transform="rotate(270) translate(0,-226)">♑︎</text><text transform="rotate(300) translate(0,-226)">♒︎</text><text transform="rotate(330) translate(0,-226)">♓︎</text></g>
+ </svg>
  <button id="mnx" data-snd aria-label="Cerrar menú">×</button>
  <nav>
   <a data-snd href="https://www.inksomniatattoo.ca/" target="_blank" rel="noopener">Sitio principal</a>
