@@ -270,9 +270,9 @@ main{position:relative;z-index:10}
   <div class="cta">
    <a class="main" href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">Apartar mi cita</a>
    <button id="copy">Copiar mi lectura</button>
-   <a href="https://ig.me/m/inksomnia_tattoo_yyc" target="_blank" rel="noopener">Mandarla por Instagram</a>
+   <a id="waL" href="https://wa.me/14039781811" target="_blank" rel="noopener">Mandarla por WhatsApp</a>
   </div>
-  <p class="note" id="cnote">Copia tu lectura y pégala en el mensaje. Si tienes una foto de referencia, mándala también.</p>
+  <p class="note" id="cnote">Se abre WhatsApp con tu lectura ya escrita. Si tienes una foto de referencia, mándala también.</p>
   <button class="again t" id="again">Volver a empezar</button>
  </div>
 </section>
@@ -305,6 +305,8 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(233,229,223,.25)}
  <p class="t" style="font-size:10px;margin-bottom:4vh">Tattoo · Calgary</p>
  <p><a href="https://maps.google.com/?q=Inksomnia+Tattoo+1010+Macleod+Trl+SE+Calgary" target="_blank" rel="noopener">1010 Macleod Trl SE, Calgary, AB</a></p>
  <p><a href="https://www.instagram.com/inksomnia_tattoo_yyc/" target="_blank" rel="noopener">@inksomnia_tattoo_yyc</a></p>
+ <p><a href="https://wa.me/14039781811" target="_blank" rel="noopener">WhatsApp +1 (403) 978-1811</a></p>
+ <p><a href="https://www.inksomniatattoo.ca/book-online" target="_blank" rel="noopener">inksomniatattoo.ca</a></p>
  <p style="margin-top:5vh;font-size:15px;color:var(--ink)">¿Qué no te deja dormir?</p>
 </footer>
 
@@ -394,6 +396,7 @@ function result(){
  if(pick) t+=` Tu carta fue la de ${pick.n}, ${pick.s.toLowerCase()}.`;
  t+=' Lo que falta es ponerlo en tu piel.';
  $('#txt').textContent=t; $('#out').classList.add('on'); braam();
+ $('#waL').href='https://wa.me/14039781811?text='+encodeURIComponent('Hola Inksomnia. Esta fue mi lectura: '+t);
 }
 $('#copy').addEventListener('click',async()=>{
  const msg='Hola Inksomnia. Esta fue mi lectura: '+$('#txt').textContent;
@@ -507,7 +510,7 @@ requestAnimationFrame(frame);
 
 
 /* ---------- saltar insomnio → WhatsApp ---------- */
-const WA='';/* número de WhatsApp del estudio, solo dígitos con lada, p. ej. 14035550000 */
+const WA='14039781811';/* número de WhatsApp del estudio, solo dígitos con lada, p. ej. 14035550000 */
 const WAMSG='Hola Inksomnia, ya me he tatuado antes y quiero agendar mi siguiente tatuaje.';
 $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'https://ig.me/m/inksomnia_tattoo_yyc';
 {const k=$('#skip'),e=$('#skipe');const tog=v=>{k.classList.toggle('open',v);e.setAttribute('aria-expanded',v)};
