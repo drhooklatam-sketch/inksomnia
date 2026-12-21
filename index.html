@@ -58,6 +58,25 @@ body.open .bar{height:calc(var(--bar)*.55)}
 #menu a small{font-size:10px;letter-spacing:.3em;color:var(--dim)}
 #menu a em{font-style:normal;font-size:9px;letter-spacing:.3em;padding:4px 8px;border:1px solid rgba(239,230,214,.4);color:#efe6d6;align-self:center}
 #menu .sep{height:1px;width:60px;background:rgba(239,230,214,.25);margin:1.5vh 0}
+
+#menu{flex-direction:row;align-items:center;gap:6vw}
+#menu nav{flex:1 1 auto}
+#menu a{transform:perspective(700px) rotateX(-75deg) translateY(6px);transform-origin:50% 0}
+#menu.on a{transform:none}
+.mcards{display:flex;gap:16px;perspective:1200px;flex:none}
+.mc{width:clamp(90px,11vw,150px);aspect-ratio:3/5;position:relative;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,0,.2,1);opacity:0;translate:0 20px}
+#menu.on .mc{opacity:1;translate:0 0;transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .8s,translate .8s}
+#menu.on .mc:nth-child(2){transition-delay:0s,.12s,.12s}#menu.on .mc:nth-child(3){transition-delay:0s,.24s,.24s}
+.mc.flip{transform:rotateY(180deg)}
+.mf{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(239,230,214,.35);background:#060608;display:grid;place-items:center;overflow:hidden}
+.mb svg{width:60%}
+.mfr{transform:rotateY(180deg);box-shadow:0 0 40px rgba(236,214,178,.2)}
+.mfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mfr span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:#fff;text-shadow:0 0 8px #000}
+.mfr.gift{background:radial-gradient(circle at 50% 40%,rgba(236,214,178,.18),#060608 70%);align-content:center;gap:10px}
+.mfr.gift svg{width:46%}
+.mfr.gift b{font-weight:300;font-size:10px;letter-spacing:.3em;text-transform:uppercase;text-align:center;line-height:1.8;color:#efe6d6}
+@media(max-width:760px){#menu{flex-direction:column;align-items:flex-start;justify-content:center;gap:4vh}.mc{width:22vw}}
 #mnx{position:absolute;top:calc(var(--bar) + 2vh);right:clamp(16px,4vw,48px);min-width:44px;min-height:44px;font-size:22px;color:var(--dim)}
 </style>
 <div id="menu" role="dialog" aria-label="Menú">
@@ -75,6 +94,11 @@ body.open .bar{height:calc(var(--bar)*.55)}
   <a data-snd href="https://www.inksomniatattoo.ca/aftercare-instructions" target="_blank" rel="noopener">Cuidados del tatuaje</a>
   <a data-snd href="https://www.inksomniatattoo.ca/contact-us" target="_blank" rel="noopener">Contacto</a>
  </nav>
+ <div class="mcards" aria-hidden="true">
+  <div class="mc" data-k="mati"><div class="mf mb"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg></div><div class="mf mfr"><img src="img/mati_foto.webp" alt=""><span>Mati</span></div></div>
+  <div class="mc" data-k="gaby"><div class="mf mb"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg></div><div class="mf mfr"><img src="img/gaby_foto.webp" alt=""><span>Gaby</span></div></div>
+  <div class="mc" data-k="gift"><div class="mf mb"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg></div><div class="mf mfr gift"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg><b>Tarjeta<br>de regalo</b></div></div>
+ </div>
 </div>
 <div class="bar bot"><span class="t" id="chap">Prólogo · 3:33 a.m.</span><a class="t" href="#ritual">Apartar</a></div>
 
@@ -564,7 +588,15 @@ $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'htt
 /* ---------- menú ---------- */
 {const m=$('#menu'),b=$('#mnb');$('#gift').href='https://wa.me/14039781811?text='+encodeURIComponent('Hola Inksomnia, me interesa una tarjeta de regalo. ¿Cómo funciona?');
  const set=v=>{m.classList.toggle('on',v);b.setAttribute('aria-expanded',v);[...m.querySelectorAll('a')].forEach((a,i)=>a.style.transitionDelay=v?(i*.05)+'s':'0s');window.ui&&(v?ui.open():ui.close())};
- b.addEventListener('click',()=>set(!m.classList.contains('on')));$('#mnx').addEventListener('click',()=>set(false));
+ b.addEventListener('click',()=>set(!m.classList.contains('on')));
+ const mcs=[...m.querySelectorAll('.mc')],flipK=(k,v)=>mcs.forEach(c=>{if(c.dataset.k===k)c.classList.toggle('flip',v)});
+ m.querySelectorAll('nav a').forEach(a=>{const k=/mati/.test(a.href)?'mati':/gaby/.test(a.href)?'gaby':a.id==='gift'?'gift':null;if(!k)return;
+  a.addEventListener('pointerenter',()=>flipK(k,true));a.addEventListener('pointerleave',()=>flipK(k,false));a.addEventListener('focus',()=>flipK(k,true));a.addEventListener('blur',()=>flipK(k,false))});
+ mcs.forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('flip');window.ui&&ui.click()}));
+ b.addEventListener('click',()=>{if(!m.classList.contains('on')){mcs.forEach(c=>c.classList.remove('flip'));return}
+  mcs.forEach((c,i)=>setTimeout(()=>{if(m.classList.contains('on')){c.classList.add('flip');window.ui&&ui.hover()}},700+i*450));
+  setTimeout(()=>{if(m.classList.contains('on'))mcs.forEach(c=>c.classList.remove('flip'))},700+3*450+1600)});
+$('#mnx').addEventListener('click',()=>set(false));
  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});}
 /* ---------- sound (drone + braam) ---------- */
 let ac=null,au=null;
