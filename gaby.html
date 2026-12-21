@@ -94,11 +94,6 @@ a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;curso
   <a data-snd href="https://www.inksomniatattoo.ca/aftercare-instructions" target="_blank" rel="noopener">Cuidados del tatuaje</a>
   <a data-snd href="https://www.inksomniatattoo.ca/contact-us" target="_blank" rel="noopener">Contacto</a>
  </nav>
- <div class="mcards" aria-hidden="true">
-  <div class="mc" data-k="mati"><div class="mf mb"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg></div><div class="mf mfr"><img src="img/mati_foto.webp" alt=""><span>Mati</span></div></div>
-  <div class="mc" data-k="gaby"><div class="mf mb"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg></div><div class="mf mfr"><img src="img/gaby_foto.webp" alt=""><span>Gaby</span></div></div>
-  <div class="mc" data-k="gift"><div class="mf mb"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg></div><div class="mf mfr gift"><svg viewBox="-100 -100 200 200" fill="none" stroke="#e9e5df" stroke-width="1.2"><path d="M0-80L70 42L-70 42Z" stroke-opacity=".7"/><path d="M-40 8Q0-16 40 8Q0 32-40 8Z"/><circle cy="8" r="10" fill="#f3e7d3" stroke="none"/><circle cy="8" r="4" fill="#060608" stroke="none"/></svg><b>Tarjeta<br>de regalo</b></div></div>
- </div>
 </div>
 <div class="bar bot"><span class="t">Gaby · Línea fina · Tinta roja</span><a class="t" href="#agenda" data-snd>Agendar</a></div>
 
@@ -181,13 +176,6 @@ const $=s=>document.querySelector(s);
 const m=$('#menu'),b=$('#mnb');$('#gift').href='https://wa.me/14039781811?text='+encodeURIComponent('Hola Inksomnia, me interesa una tarjeta de regalo. ¿Cómo funciona?');
 const set=v=>{m.classList.toggle('on',v);b.setAttribute('aria-expanded',v);[...m.querySelectorAll('a')].forEach((a,i)=>a.style.transitionDelay=v?(i*.05)+'s':'0s');v?ui.open():ui.close()};
 b.addEventListener('click',()=>set(!m.classList.contains('on')));
- const mcs=[...m.querySelectorAll('.mc')],flipK=(k,v)=>mcs.forEach(c=>{if(c.dataset.k===k)c.classList.toggle('flip',v)});
- m.querySelectorAll('nav a').forEach(a=>{const k=/mati/.test(a.href)?'mati':/gaby/.test(a.href)?'gaby':a.id==='gift'?'gift':null;if(!k)return;
-  a.addEventListener('pointerenter',()=>flipK(k,true));a.addEventListener('pointerleave',()=>flipK(k,false));a.addEventListener('focus',()=>flipK(k,true));a.addEventListener('blur',()=>flipK(k,false))});
- mcs.forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('flip');window.ui&&ui.click()}));
- b.addEventListener('click',()=>{if(!m.classList.contains('on')){mcs.forEach(c=>c.classList.remove('flip'));return}
-  mcs.forEach((c,i)=>setTimeout(()=>{if(m.classList.contains('on')){c.classList.add('flip');window.ui&&ui.hover()}},700+i*450));
-  setTimeout(()=>{if(m.classList.contains('on'))mcs.forEach(c=>c.classList.remove('flip'))},700+3*450+1600)});
 $('#mnx').addEventListener('click',()=>set(false));
 addEventListener('keydown',e=>{if(e.key==='Escape'){set(false);lbSet(-1)}});
 /* aparición */
