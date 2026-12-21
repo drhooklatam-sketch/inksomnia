@@ -56,6 +56,13 @@ main{position:relative;z-index:10}
 .clock{position:absolute;top:calc(var(--bar) + 9vh);font-size:12px;color:var(--dim)}
 #eye{position:absolute;top:44%;left:50%;width:min(80vw,460px);transform:translate(-50%,-50%) scale(var(--es,1));opacity:var(--eo,0)}
 #void{position:absolute;inset:0;background:#000}
+#smoke{position:absolute;inset:0;pointer-events:none;opacity:var(--so,1);overflow:hidden}
+#smoke i{position:absolute;width:90vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(214,169,111,.10),transparent);filter:blur(30px);animation:sm 38s ease-in-out infinite alternate}
+#smoke i:nth-child(1){left:-40vmax;top:10%}#smoke i:nth-child(2){right:-45vmax;top:40%;animation-duration:46s;animation-delay:-12s}#smoke i:nth-child(3){left:-10vmax;bottom:-35vmax;animation-duration:52s;animation-delay:-25s;background:radial-gradient(closest-side,rgba(185,203,211,.06),transparent)}
+@keyframes sm{to{transform:translate(18vmax,-6vmax) scale(1.25)}}
+#veil{position:absolute;inset:0;pointer-events:none;opacity:var(--so,1);-webkit-mask:radial-gradient(circle var(--tr,130px) at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%);mask:radial-gradient(circle var(--tr,130px) at var(--mx,50%) var(--my,50%),#000 0%,rgba(0,0,0,.5) 45%,transparent 100%)}
+#veil span{position:absolute;width:min(70vw,420px);aspect-ratio:9/16;background:rgba(239,226,200,.55);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+#torch{position:absolute;left:var(--mx,50%);top:var(--my,50%);width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(closest-side,rgba(236,214,178,.07),transparent);pointer-events:none;opacity:var(--so,1)}
 #dream{position:absolute;inset:0;pointer-events:none}
 #dream img{position:absolute;left:50%;top:46%;height:min(82vh,120vw);transform:translate(calc(-50% + var(--x)),-50%) scale(var(--s,1));opacity:0;filter:blur(var(--b,0px)) contrast(1.1) brightness(.8);mix-blend-mode:screen}
 #dream::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(210,150,80,.10),transparent 60%);opacity:var(--h,0)}
@@ -101,6 +108,9 @@ main{position:relative;z-index:10}
   </svg>
   <div class="clock t">3:33 a.m.</div>
   <div id="void"></div>
+  <div id="smoke"><i></i><i></i><i></i></div>
+  <div id="veil"><span style="--m:url(img/v1.webp);left:-18%;top:8%"></span><span style="--m:url(img/v3.webp);right:-20%;top:18%"></span><span style="--m:url(img/v4.webp);left:12%;top:52%"></span></div>
+  <div id="torch"></div>
   <div id="dream"><img src="img/d1.webp" alt="" style="--x:-6%"><img src="img/d2.webp" alt="" style="--x:7%"><img src="img/d3.webp" alt="" style="--x:-4%"><img src="img/d4.webp" alt="" style="--x:5%"><img src="img/d5.webp" alt="" style="--x:-7%"><img src="img/d6.webp" alt="" style="--x:3%"></div>
   <div id="wm">INKSOMNIA</div>
   <svg id="face" viewBox="-200 -200 400 400" aria-hidden="true">
@@ -416,6 +426,10 @@ function eye(o,pyr=0){
  $('#lash').innerHTML=o<.25?[-.7,-.45,-.2,0,.2,.45,.7].map(x=>{const y=(1-x*x)*44;return `<path d="M${x*140},${y}L${x*155},${y+18}" stroke="#e9e5df" stroke-width="1.2" opacity="${1-o*4}"/>`}).join(''):'';
 }
 
+/* ---------- linterna ---------- */
+let lastMove=-1e9,tx=50,ty=46;const ptr={x:50,y:46};
+addEventListener('pointermove',e=>{const st=$('#hero .stage').getBoundingClientRect();ptr.x=(e.clientX-st.left)/st.width*100;ptr.y=(e.clientY-st.top)/st.height*100;lastMove=performance.now()},{passive:true});
+addEventListener('touchmove',e=>{const tch=e.touches[0],st=$('#hero .stage').getBoundingClientRect();ptr.x=(tch.clientX-st.left)/st.width*100;ptr.y=(tch.clientY-st.top)/st.height*100;lastMove=performance.now()},{passive:true});
 /* ---------- scroll engine ---------- */
 const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 const hero=$('#hero'),hl=[...document.querySelectorAll('#hl p')],vs=[...document.querySelectorAll('.vision')],
@@ -426,6 +440,9 @@ function frame(t){
  sp=scrollY;
  const raw=prog(hero),D0=.13,D1=.38;
  $('#wm').style.setProperty('--ws',1-seg(raw,.07,.13));
+ {const so=1-seg(raw,.09,.14),st=$('#hero .stage');st.style.setProperty('--so',so);
+  let mx,my;if(t-lastMove>2500){mx=50+30*Math.sin(t/3100);my=46+24*Math.sin(t/2300+1)}else{mx=ptr.x;my=ptr.y}
+  tx+=(mx-tx)*.06;ty+=(my-ty)*.06;st.style.setProperty('--mx',tx+'%');st.style.setProperty('--my',ty+'%');}
  const hp=raw<D0?raw/D0*.235:raw<D1?.235:.24+(raw-D1)/(1-D1)*.76;
  const dp=seg(raw,D0,D1),dl=[...document.querySelectorAll('#dream img')],nD=dl.length;
  dl.forEach((im,i)=>{const c=(i+.5)/nD,w=1.3/nD,v=Math.max(0,1-Math.abs(dp-c)/w);const a=v*v*(3-2*v);
@@ -438,7 +455,7 @@ function frame(t){
  $('#face').setAttribute('viewBox',[cxv-fw/2,cyv-fw/2,fw,fw].join(' '));
  $('#face').style.marginTop=(hp<.24?Math.sin(t/1400)*3:0)+'px';
  const fwpx=$('#face').clientWidth||400,u=fwpx/80,hg=ease(seg(hp,.5,.68)),G=1+hg*(Math.max(innerWidth,innerHeight)*1.6/(36*u)-1);
- $('#face').style.setProperty('--g',G);$('#face').style.setProperty('--fo',(dp>0&&dp<1?.15+.1*Math.abs(Math.sin(dp*9)):1)*(1-seg(hp,.58,.68)));
+ $('#face').style.setProperty('--g',hg>0?G:1+.012*Math.sin(t/1300));$('#face').style.setProperty('--fo',(dp>0&&dp<1?.15+.1*Math.abs(Math.sin(dp*9)):1)*(1-seg(hp,.58,.68)));
  document.querySelectorAll('#face .iris,#face .pu').forEach(e=>e.style.opacity=1-seg(hp,.49,.54));
  const v=$('#void').style;
  if(hg>0){const rx=34*u*G,ry=15*u*G,m=`radial-gradient(ellipse ${rx}px ${ry}px at 50% calc(44% - ${2*u*G}px),transparent 96%,#000 100%)`;v.webkitMaskImage=m;v.maskImage=m;v.opacity=1-seg(hp,.66,.7)}
