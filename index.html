@@ -247,13 +247,14 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(233,229,223,.25)}
 </main>
 
 <style>
-#skip{position:fixed;z-index:48;right:clamp(12px,3vw,28px);top:calc(var(--bar) + 14px);display:flex;align-items:center;gap:4px;background:rgba(8,8,9,.82);backdrop-filter:blur(8px);border:1px solid rgba(239,230,214,.28);box-shadow:0 0 30px rgba(236,214,178,.12);opacity:0;transform:translateY(-10px);transition:opacity .9s,transform .9s;pointer-events:none}
-#skip.on{opacity:1;transform:none;pointer-events:auto}
-#skip a{display:flex;flex-direction:column;padding:10px 6px 10px 16px;text-decoration:none;min-height:44px;justify-content:center}
-#skip a b{font-weight:400;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#fff}
-#skip a span{font-size:12px;color:var(--dim);margin-top:2px}
+#skip{position:fixed;z-index:48;left:50%;top:calc(44% + min(92vw,560px)*.23);display:flex;align-items:center;gap:2px;padding:0 2px 0 0;border-radius:40px;background:rgba(8,8,9,.55);backdrop-filter:blur(6px);border:1px solid rgba(239,230,214,.22);box-shadow:0 0 26px rgba(236,214,178,.10);opacity:0;transform:translate(calc(-50% + var(--dx,0px)),calc(8px + var(--dy,0px)));transition:opacity .9s,transform .9s;pointer-events:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#skip.on{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px));pointer-events:auto}
+#skip.drag{transition:opacity .9s;cursor:grabbing}
+#skip a{display:flex;flex-direction:column;align-items:center;padding:9px 8px 9px 22px;text-decoration:none;min-height:44px;justify-content:center;-webkit-user-drag:none}
+#skip a b{font-weight:400;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#f3ede4;white-space:nowrap}
+#skip a span{font-size:11px;color:var(--dim);margin-top:2px;white-space:nowrap}
 #skip a:hover b{text-shadow:0 0 12px rgba(236,214,178,.6)}
-#skip button{width:40px;min-height:44px;color:var(--dim);font-size:18px}
+#skip button{width:36px;min-height:44px;color:var(--dim);font-size:16px}
 </style>
 <div id="skip" role="dialog" aria-label="Saltar el insomnio"><a id="skipa" href="#" target="_blank" rel="noopener"><b>Saltar insomnio →</b><span>Yo ya me he tatuado</span></a><button id="skipx" aria-label="Cerrar">×</button></div>
 <footer data-chap="Epílogo">
@@ -458,6 +459,14 @@ $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'htt
 let skipClosed=false,skipReady=false;setTimeout(()=>{skipReady=true;skipUpd()},3500);
 const skipUpd=()=>$('#skip').classList.toggle('on',skipReady&&!skipClosed&&scrollY<innerHeight*.15);
 addEventListener('scroll',skipUpd,{passive:true});
+{let sx,sy,ox=0,oy=0,moved=false,act=false;const k=$('#skip');
+ k.addEventListener('pointerdown',e=>{if(e.target.closest('#skipx'))return;act=true;moved=false;sx=e.clientX;sy=e.clientY;k.setPointerCapture(e.pointerId)});
+ k.addEventListener('pointermove',e=>{if(!act)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)>6){moved=true;k.classList.add('drag')}
+  if(moved){k.style.setProperty('--dx',(ox+dx)+'px');k.style.setProperty('--dy',(oy+dy)+'px')}});
+ const end=e=>{if(!act)return;act=false;if(moved){ox+=e.clientX-sx;oy+=e.clientY-sy;k.classList.remove('drag')}};
+ k.addEventListener('pointerup',end);k.addEventListener('pointercancel',end);
+ $('#skipa').addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
+ $('#skipa').addEventListener('dragstart',e=>e.preventDefault());}
 $('#skipx').addEventListener('click',()=>{skipClosed=true;$('#skip').classList.remove('on')});
 /* ---------- sound (drone + braam) ---------- */
 let ac=null,au=null;
