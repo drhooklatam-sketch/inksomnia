@@ -455,7 +455,9 @@ requestAnimationFrame(frame);
 const WA='';/* número de WhatsApp del estudio, solo dígitos con lada, p. ej. 14035550000 */
 const WAMSG='Hola Inksomnia, ya me he tatuado antes y quiero agendar mi siguiente tatuaje.';
 $('#skipa').href=WA?`https://wa.me/${WA}?text=${encodeURIComponent(WAMSG)}`:'https://ig.me/m/inksomnia_tattoo_yyc';
-let skipClosed=false;setTimeout(()=>{if(!skipClosed)$('#skip').classList.add('on')},3500);
+let skipClosed=false,skipReady=false;setTimeout(()=>{skipReady=true;skipUpd()},3500);
+const skipUpd=()=>$('#skip').classList.toggle('on',skipReady&&!skipClosed&&scrollY<innerHeight*.15);
+addEventListener('scroll',skipUpd,{passive:true});
 $('#skipx').addEventListener('click',()=>{skipClosed=true;$('#skip').classList.remove('on')});
 /* ---------- sound (drone + braam) ---------- */
 let ac=null,au=null;
