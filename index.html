@@ -146,10 +146,12 @@ main{position:relative;z-index:10}
 #te{opacity:0;filter:drop-shadow(0 0 4px #f3e7d3) drop-shadow(0 0 12px rgba(236,214,178,.8));animation:te 4s ease-in-out 3.2s infinite}
 @keyframes te{0%,100%{opacity:.15}50%{opacity:.9}}
 @keyframes draw{to{stroke-dashoffset:0}}
-#face .iris{fill:url(#ir)}
+#face .iris{fill:#050506;stroke:#efe6d6;stroke-width:1.4;vector-effect:non-scaling-stroke}
+#face path.pu{fill:#f3e7d3 !important;stroke:none !important}
 #face path{fill:none;stroke:#e9e5df;stroke-width:1.2;vector-effect:non-scaling-stroke}
 #face{filter:drop-shadow(0 0 5px rgba(236,214,178,.3))}
 #eye path{fill:none;stroke:var(--ink);stroke-width:1.4}
+#eye path.bstar{fill:#f3e7d3;stroke:none}#eye path#drop{fill:#efe6d6;stroke:none}
 .lines{position:absolute;bottom:calc(var(--bar) + 12vh);left:0;right:0;text-align:center;font-size:13px}
 .lines p{position:absolute;left:0;right:0;margin:0;opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s}
 .lines p.on{opacity:1;transform:none}
@@ -186,16 +188,16 @@ main{position:relative;z-index:10}
    <path class="dr" style="--d:2.0s" pathLength="1" d="M104,-44 C92,-56 66,-62 46,-58 C38,-56 32,-53 27,-49"/>
    <circle id="te" cx="0" cy="-74" r="2.2" fill="#f3e7d3"/>
    <defs><clipPath id="cL"><path id="kL"/></clipPath><clipPath id="cR"><path id="kR"/></clipPath></defs>
-   <g clip-path="url(#cL)"><circle class="iris" cx="-62" cy="-8" r="12"/><circle class="pu" cx="-62" cy="-8" r="4.5" fill="#050506"/></g>
-   <g clip-path="url(#cR)"><circle class="iris" cx="62" cy="-8" r="12"/><circle class="pu" cx="62" cy="-8" r="4.5" fill="#050506"/></g>
+   <g clip-path="url(#cL)"><circle class="iris" cx="-62" cy="-8" r="12"/><path class="pu" d="M-62,-16Q-60.56,-9.44 -54,-8Q-60.56,-6.5600000000000005 -62,0Q-63.44,-6.5600000000000005 -70,-8Q-63.44,-9.44 -62,-16Z"/></g>
+   <g clip-path="url(#cR)"><circle class="iris" cx="62" cy="-8" r="12"/><path class="pu" d="M62,-16Q63.44,-9.44 70,-8Q63.44,-6.5600000000000005 62,0Q60.56,-6.5600000000000005 54,-8Q60.56,-9.44 62,-16Z"/></g>
    <path id="eL"/><path id="eR"/><g id="lsh"></g>
   </svg>
   <svg id="eye" viewBox="-230 -200 460 400" aria-hidden="true">
    <defs><radialGradient id="ir"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#efe6d6"/><stop offset="1" stop-color="#8f8576"/></radialGradient>
    <filter id="gl" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter>
    <clipPath id="lid"><path id="lidp" d=""/></clipPath></defs>
-   <g clip-path="url(#lid)"><circle r="58" fill="#fff6e6" filter="url(#gl)" opacity=".55"/><circle r="50" fill="url(#ir)"/><circle r="20" fill="#050506"/><circle r="50" fill="none" stroke="#050506" stroke-opacity=".25" stroke-dasharray="1 5" stroke-width="10"/><circle cx="-16" cy="-17" r="5" fill="#fff" opacity=".9"/></g>
-   <g id="tri" fill="none" stroke="#e9e5df" stroke-width="1"><path id="trip" d="M0,-160 L185,160 L-185,160 Z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g id="rays" opacity="0"></g></g><path id="top" d=""/><path id="bot" d=""/><g id="lash"></g>
+   <g clip-path="url(#lid)"><circle r="58" fill="#fff6e6" filter="url(#gl)" opacity=".55"/><circle r="52" fill="#050506" stroke="#efe6d6" stroke-width="3.5"/><circle r="43" fill="none" stroke="#efe6d6" stroke-opacity=".3" stroke-width="1"/><path class="bstar" d="M0,-34Q6.12,-6.12 34,0Q6.12,6.12 0,34Q-6.12,6.12 -34,0Q-6.12,-6.12 0,-34Z" fill="#f3e7d3"/></g>
+   <g id="tri" fill="none" stroke="#e9e5df" stroke-width="1"><path id="trip" d="M0,-160 L185,160 L-185,160 Z" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><g id="rays" opacity="0"></g></g><path id="top" d=""/><path id="bot" d=""/><g id="lash"></g><g id="brays"></g><path id="drop" d="M0,44C7,60 12,70 12,80A12,12 0 0 1 -12,80C-12,70 -7,60 0,44Z" fill="#efe6d6"/>
   </svg>
   <div class="lines t" id="hl"><p>Duermes.</p><p>O eso crees.</p><p>Otra vez esa imagen.</p></div>
   <div class="cue"><span class="t">Desliza hacia abajo</span><i></i><b style="--r:45deg"></b></div>
@@ -368,7 +370,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(233,229,223,.25)}
 #skipa span{font-size:11px;color:var(--dim);margin-top:2px}
 #skipa:hover b{text-shadow:0 0 12px rgba(236,214,178,.6)}
 </style>
-<div id="skip"><button id="skipe" aria-label="Saltar el insomnio" aria-expanded="false"><svg viewBox="-20 -14 40 28" fill="none" stroke="#efe6d6" stroke-width="1.3"><g class="lid"><path d="M-17 0Q0-13 17 0Q0 13-17 0Z"/><circle r="5" fill="#efe6d6" stroke="none"/><circle r="2" fill="#080809" stroke="none"/></g></svg></button><a id="skipa" href="#" target="_blank" rel="noopener"><b>Saltar insomnio →</b><span>Yo ya me he tatuado</span></a></div>
+<div id="skip"><button id="skipe" aria-label="Saltar el insomnio" aria-expanded="false"><svg viewBox="-20 -14 40 28" fill="none" stroke="#efe6d6" stroke-width="1.3"><g class="lid"><path d="M-17 0Q0-13 17 0Q0 13-17 0Z"/><circle r="5.5" fill="#080809" stroke="#efe6d6" stroke-width="1.2"/><path d="M0,-3.6Q0.648,-0.648 3.6,0Q0.648,0.648 0,3.6Q-0.648,0.648 -3.6,0Q-0.648,-0.648 0,-3.6Z" fill="#efe6d6" stroke="none"/></g></svg></button><a id="skipa" href="#" target="_blank" rel="noopener"><b>Saltar insomnio →</b><span>Yo ya me he tatuado</span></a></div>
 <footer data-chap="Epílogo">
  <p class="wm">INKSOMNIA</p><div class="ln"></div>
  <p class="t" style="font-size:10px;margin-bottom:4vh">Tattoo · Calgary</p>
@@ -505,6 +507,8 @@ function eye(o,pyr=0){
  $('#top').setAttribute('d','M'+top.join('L'));$('#bot').setAttribute('d','M'+bot.join('L'));
  $('#lidp').setAttribute('d','M'+top.join('L')+'L'+bot.reverse().join('L')+'Z');
  $('#trip').style.strokeDashoffset=1-pyr;$('#tri').style.opacity=pyr;$('#rays').style.opacity=pyr*.5;
+ $('#brays').innerHTML=[-.82,-.62,-.42,.42,.62,.82].map(x=>{const y=(1-x*x)*44,a=Math.atan2(2*x*44,140),l=16+6*(1-Math.abs(x));return `<path d="M${x*140},${y+3}L${x*140+Math.sin(a)*l},${y+3+Math.cos(a)*l}" stroke="#e9e5df" stroke-width="2" stroke-linecap="round"/>`}).join('');
+ $('#drop').style.opacity=o;
  $('#lash').innerHTML=o<.25?[-.7,-.45,-.2,0,.2,.45,.7].map(x=>{const y=(1-x*x)*44;return `<path d="M${x*140},${y}L${x*155},${y+18}" stroke="#e9e5df" stroke-width="1.2" opacity="${1-o*4}"/>`}).join(''):'';
 }
 
